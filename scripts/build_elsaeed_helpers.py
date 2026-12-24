@@ -1,407 +1,472 @@
+# -*- coding: utf-8 -*-
 import os
 import json
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG_DIR = os.path.join(BASE_DIR, "blog")
 VIDEOS_DIR = os.path.join(BASE_DIR, "videos")
-os.makedirs(BLOG_DIR, exist_ok=True)
-os.makedirs(VIDEOS_DIR, exist_ok=True)
 
-# Core Brand Constants
+DOMAIN = "https://elsaeedwinch.com"
 PHONE = "01041316499"
 PHONE_DISPLAY = "01041316499"
 PHONE_FORMATTED = "010 4131 6499"
 PHONE_TEL = "+201041316499"
-WHATSAPP_LINK = "https://wa.me/201041316499?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20"
+WHATSAPP_NUM = "201041316499"
+WHATSAPP_LINK = (
+    "https://wa.me/201041316499?text="
+    "%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%88%D9%86%D8%B4%20%D8%A7%D9%84%D8%B3%D8%B9%D9%8A%D8%AF%D8%8C%20"
+    "%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D8%B1%D9%8A%D8%B9%20%D8%A7%D9%84%D8%A2%D9%86"
+)
 EMAIL = "elsaeedtahaa@gmail.com"
-DOMAIN = "https://elsaeedwinch.com"
 BRAND_NAME = "السعيد للانقاذ السريع"
+BRAND_SHORT = "ونش السعيد"
 BRAND_FULL = "ونش إنقاذ السعيد — أسرع ونش إنقاذ سيارات في مصر"
-
-# GTM Container ID
+GSC_VERIFICATION = "google030edcd31c1fc51e"
 GTM_ID = "GTM-N6QSL634"
 
-def get_head(title, description, canonical_url, is_subfolder=False, preload_lcp=False, keywords=None):
-    p = "../" if is_subfolder else ""
-    if not keywords:
-        keywords = "ونش انقاذ, ونش انقاذ سيارات, ونش سيارات, ونش السعيد, اقرب ونش, ارخص ونش, ونش انقاذ القاهرة, ونش انقاذ الجيزة"
+# Clean SVG icons inline (zero Unicode/emoji jitter in buttons/headers)
+SVG_PHONE = '<svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>'
+SVG_WA = '<svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.654-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
+
+
+def _esc(val: str) -> str:
+    return (
+        val.replace("&", "&amp;")
+        .replace('"', "&quot;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
+
+
+def get_head(
+    title: str,
+    description: str,
+    canonical_url: str,
+    is_subfolder: bool = False,
+    preload_hero: bool = False,
+    preload_img: str = None,
+    keywords: str = "ونش انقاذ, ونش سيارات, السعيد للانقاذ السريع, اقرب ونش, ونش القاهرة, ونش الجيزة",
+    noindex: bool = False,
+    og_image: str = f"{DOMAIN}/assets/images/winch-og-banner.webp",
+) -> str:
+    robots_content = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 
     preload_lcp_tags = ""
-    if preload_lcp:
-        preload_lcp_tags = f'''  <!-- Responsive LCP Image Preload (Sub-2s Speed) -->
-  <link rel="preload" as="image" href="{p}assets/images/hero-bg-mobile.webp" media="(max-width: 640px)" fetchpriority="high" type="image/webp">
-  <link rel="preload" as="image" href="{p}assets/images/hero-bg-pro.webp" media="(min-width: 641px)" fetchpriority="high" type="image/webp">\n'''
+    if preload_hero:
+        preload_lcp_tags = (
+            '<link rel="preload" as="image" href="/assets/images/hero-bg-mobile.webp" media="(max-width: 767px)" fetchpriority="high">\n  '
+            '<link rel="preload" as="image" href="/assets/images/hero-bg-pro.webp" media="(min-width: 768px)" fetchpriority="high">\n  '
+        )
+    elif preload_img:
+        clean_src = preload_img if preload_img.startswith("/") else f"/{preload_img}"
+        preload_lcp_tags = f'<link rel="preload" as="image" href="{clean_src}" fetchpriority="high">\n  '
 
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
-  new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  }})(window,document,'script','dataLayer','{GTM_ID}');</script>
-  <!-- End Google Tag Manager -->
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>{title}</title>
-  <meta name="description" content="{description}">
-  <meta name="keywords" content="{keywords}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{_esc(title)}</title>
+  <meta name="description" content="{_esc(description)}">
+  <meta name="keywords" content="{_esc(keywords)}">
+  <meta name="robots" content="{robots_content}">
+  <meta name="google-site-verification" content="{GSC_VERIFICATION}">
+  <meta name="theme-color" content="#071121">
+  <meta name="geo.region" content="EG">
+  <meta name="geo.placename" content="Cairo, Giza, Egypt">
+  <meta name="geo.position" content="30.0444;31.2357">
+  <meta name="ICBM" content="30.0444, 31.2357">
   <link rel="canonical" href="{canonical_url}">
-
-  <!-- Open Graph / Facebook -->
+  <link rel="alternate" hreflang="ar-EG" href="{canonical_url}">
+  <link rel="alternate" hreflang="x-default" href="{canonical_url}">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/webp" href="/assets/images/favicon.webp">
+  <link rel="apple-touch-icon" href="/assets/images/logo_sm.webp">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-latin.woff2" crossorigin>
+  {preload_lcp_tags}<link rel="stylesheet" href="/assets/css/style.css?v=202604">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{canonical_url}">
-  <meta property="og:title" content="{title}">
-  <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{DOMAIN}/assets/images/winch-og-banner.webp">
   <meta property="og:locale" content="ar_EG">
   <meta property="og:site_name" content="{BRAND_NAME}">
-
-  <!-- Twitter Card -->
+  <meta property="og:title" content="{_esc(title)}">
+  <meta property="og:description" content="{_esc(description)}">
+  <meta property="og:url" content="{canonical_url}">
+  <meta property="og:image" content="{og_image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="{canonical_url}">
-  <meta name="twitter:title" content="{title}">
-  <meta name="twitter:description" content="{description}">
-  <meta name="twitter:image" content="{DOMAIN}/assets/images/winch-og-banner.webp">
+  <meta name="twitter:title" content="{_esc(title)}">
+  <meta name="twitter:description" content="{_esc(description)}">
+  <meta name="twitter:image" content="{og_image}">"""
 
-  <!-- Theme Color & Mobile Chrome Header -->
-  <meta name="theme-color" content="#0a1628">
-  <meta name="msapplication-navbutton-color" content="#0a1628">
-  <meta name="apple-mobile-web-app-status-bar-style" content="#0a1628">
 
-{preload_lcp_tags}  <!-- Preconnect Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="{p}assets/css/style.css?v=3.5">
-"""
-
-def get_header(active_page="home", is_subfolder=False):
-    p = "../" if is_subfolder else ""
-    nav_links = [
-        ("home", "الرئيسية", f"{p}index.html"),
-        ("services", "الخدمات", f"{p}services.html"),
-        ("coverage", "مناطق التغطية", f"{p}coverage.html"),
-        ("pricing", "دليل الأسعار", f"{p}pricing.html"),
-        ("blog", "مقالات الإنقاذ", f"{p}blog/index.html"),
-        ("about", "من نحن", f"{p}about.html"),
-        ("contact", "اتصل بنا", f"{p}contact.html")
+def get_header(active_page: str = "home", is_subfolder: bool = False) -> str:
+    nav_items = [
+        ("home", "الرئيسية", "/"),
+        ("services", "الخدمات", "/services.html"),
+        ("coverage", "مناطق التغطية", "/coverage.html"),
+        ("pricing", "الأسعار", "/pricing.html"),
+        ("blog", "دليل الإنقاذ", "/blog/"),
+        ("about", "من نحن", "/about.html"),
+        ("contact", "اتصل بنا", "/contact.html"),
     ]
 
-    links_html = ""
-    for page_id, label, url in nav_links:
-        active_cls = "active" if active_page == page_id else ""
-        links_html += f'        <a class="nav-link {active_cls}" href="{url}">{label}</a>\n'
+    desktop_links = []
+    mobile_links = []
+    for key, label, href in nav_items:
+        is_active = key == active_page
+        d_cls = (
+            "px-3 py-2 rounded-lg text-sm font-bold text-amber-400 bg-sky-500/15 border border-sky-400/30 transition"
+            if is_active
+            else "px-3 py-2 rounded-lg text-sm font-bold text-slate-200 hover:text-amber-400 hover:bg-white/5 transition"
+        )
+        m_cls = (
+            "flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-bold text-amber-400 bg-sky-500/15 border border-sky-400/30"
+            if is_active
+            else "flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-bold text-slate-100 bg-navy-800/80 border border-slate-700/60 hover:border-sky-400/50 hover:text-amber-400 transition"
+        )
+        aria = ' aria-current="page"' if is_active else ""
+        desktop_links.append(f'<a href="{href}" class="{d_cls}"{aria}>{label}</a>')
+        mobile_links.append(
+            f'<a href="{href}" class="{m_cls}"{aria}><span>{label}</span><span class="text-sky-400 text-xs" aria-hidden="true">←</span></a>'
+        )
 
-    return f"""
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+    return f"""  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 focus:z-[90] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-amber-400 focus:text-slate-950 focus:font-extrabold">تخطى إلى المحتوى</a>
 
-<!-- Unified Sticky Site Header (Zero Collision / Zero Overlap) -->
-<header class="site-header" id="siteHeader">
-  <!-- Top Notification Bar -->
-  <div class="top-announcement-bar">
-    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;">
-      <span>⚡ أسرع ونش إنقاذ سيارات في مصر — نصلك خلال 15 دقيقة</span>
-      <span style="color: #00b4d8;">|</span>
-      <span>خدمة 24 ساعة طوال أيام الأسبوع</span>
-      <span style="color: #00b4d8;">|</span>
-      <span>طوارئ: <a href="tel:{PHONE}" style="color: #f0b429; text-decoration: none; font-weight: 800;"><span dir="ltr">{PHONE}</span></a></span>
+  <header class="fixed top-0 inset-x-0 z-50 h-16 bg-navy-950/95 backdrop-blur-md border-b border-sky-500/20 shadow-lg">
+    <div class="max-w-7xl mx-auto h-full px-4 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-lg">
+        <img src="/assets/images/logo_sm.webp" alt="شعار ونش السعيد" width="38" height="38" class="w-9 h-9 rounded-lg border border-sky-400/40 shrink-0">
+        <div class="leading-tight min-w-0">
+          <span class="block text-xs sm:text-base font-black text-white group-hover:text-amber-400 transition whitespace-nowrap">{BRAND_NAME}</span>
+          <span class="hidden sm:block text-[11px] font-bold text-sky-400">طوارئ 24 ساعة في مصر</span>
+        </div>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-1">
+        {"".join(desktop_links)}
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="tel:{PHONE}" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow transition min-h-[40px]" aria-label="اتصل فورا برقم ونش السعيد {PHONE}">
+          {SVG_PHONE}
+          <span class="hidden sm:inline">اتصل:</span>
+          <span dir="ltr">{PHONE}</span>
+        </a>
+
+        <button id="menu-btn" type="button" aria-label="فتح قائمة التنقل" aria-expanded="false" aria-controls="mobile-drawer"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl bg-navy-800 border border-sky-400/35 text-white hover:bg-navy-700 hover:text-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="قائمة التنقل الرئيسية" class="fixed inset-0 z-[70] hidden">
+    <div id="drawer-backdrop" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-80 max-w-[86vw] h-full bg-navy-900 border-l border-sky-500/30 shadow-2xl p-5 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-700/80">
+          <div class="flex items-center gap-2.5">
+            <img src="/assets/images/logo_sm.webp" alt="شعار ونش السعيد" width="36" height="36" class="w-9 h-9 rounded-lg border border-sky-400/40">
+            <div>
+              <p class="font-black text-white text-sm">{BRAND_NAME}</p>
+              <p class="text-[11px] font-bold text-sky-400">استجابة خلال 15 دقيقة</p>
+            </div>
+          </div>
+          <button id="close-drawer-btn" type="button" aria-label="إغلاق القائمة" class="w-10 h-10 rounded-lg bg-navy-800 border border-slate-700 text-slate-200 hover:text-amber-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="قائمة الموبايل" class="flex flex-col gap-2.5">
+          {"".join(mobile_links)}
+        </nav>
+      </div>
+
+      <div class="pt-5 mt-6 border-t border-slate-700/80 space-y-2.5">
+        <a href="tel:{PHONE}" class="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-amber-400 text-slate-950 font-black text-sm shadow">
+          {SVG_PHONE}
+          <span>اتصل بالونش: <span dir="ltr">{PHONE}</span></span>
+        </a>
+        <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-emerald-700 text-white font-black text-sm shadow">
+          {SVG_WA}
+          <span>أرسل اللوكيشن واتساب</span>
+        </a>
+      </div>
     </div>
   </div>
-
-  <!-- Main Navbar -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a class="nav-logo" href="{p}index.html">
-        <span class="logo-icon">🛻</span>
-        <span class="logo-text">{BRAND_NAME}</span>
-      </a>
-      <div class="nav-menu" id="navMenu">
-{links_html}      </div>
-      <a class="nav-cta" href="tel:{PHONE}">
-        <span>📞</span> <span dir="ltr">{PHONE}</span>
-      </a>
-      <button aria-label="القائمة" class="nav-toggle" id="navToggle">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-</header>
 """
 
-def get_footer(is_subfolder=False):
-    p = "../" if is_subfolder else ""
-    return f"""
-<!-- Footer -->
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <h3><span>🛻</span> {BRAND_NAME}</h3>
-        <p>أسرع ونش إنقاذ وسحب ونقل سيارات في مصر. متواجدون على مدار 24 ساعة على كافة الطرق والمحاور الرئيسية بأحدث أوناش الإنقاذ الهيدروليكية والمقفلة لضمان سلامة سيارتك وسرعة نجدتك.</p>
-        <div class="footer-social" style="display: flex; gap: 10px; margin-top: 16px;">
-          <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" title="واتساب" style="font-size: 20px; text-decoration: none;">💬</a>
-          <a href="tel:{PHONE}" title="اتصال هاتفي" style="font-size: 20px; text-decoration: none;">📞</a>
+
+def get_footer(is_subfolder: bool = False) -> str:
+    return f"""  <footer class="bg-navy-950 border-t border-sky-500/20 pt-14 pb-24 lg:pb-12 text-slate-300">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+        <div>
+          <a href="/" class="inline-flex items-center gap-2.5 mb-4">
+            <img src="/assets/images/logo_sm.webp" alt="شعار ونش السعيد" width="40" height="40" class="w-10 h-10 rounded-lg border border-sky-400/40" loading="lazy">
+            <span class="text-lg font-black text-white">{BRAND_NAME}</span>
+          </a>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">
+            أسرع خدمة ونش إنقاذ سيارات هيدروليك وسطحة في القاهرة والجيزة والمحافظات على مدار 24 ساعة بأسعار واضحة ووصول خلال 15 دقيقة.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <a href="tel:{PHONE}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-xs">
+              {SVG_PHONE} <span dir="ltr">{PHONE}</span>
+            </a>
+            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-700 text-white font-extrabold text-xs">
+              {SVG_WA} واتساب فوري
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-black text-amber-400 uppercase mb-4">أقسام الموقع الرئيسية</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="/" class="hover:text-sky-400 transition">الصفحة الرئيسية</a></li>
+            <li><a href="/services.html" class="hover:text-sky-400 transition">خدمات الإنقاذ والسطحة</a></li>
+            <li><a href="/coverage.html" class="hover:text-sky-400 transition">خريطة ومناطق التغطية</a></li>
+            <li><a href="/pricing.html" class="hover:text-sky-400 transition">دليل الأسعار والتسعير</a></li>
+            <li><a href="/blog/" class="hover:text-sky-400 transition">أرشيف أدلة الإنقاذ والمقالات</a></li>
+            <li><a href="/about.html" class="hover:text-sky-400 transition">عن شركة ونش السعيد</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-black text-amber-400 uppercase mb-4">محاور ومناطق التمركز</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="/blog/winch-daeri-cairo.html" class="hover:text-sky-400 transition">ونش الطريق الدائري و26 يوليو</a></li>
+            <li><a href="/blog/winch-tagamoa-new-cairo.html" class="hover:text-sky-400 transition">ونش التجمع الخامس والقاهرة الجديدة</a></li>
+            <li><a href="/blog/winch-sheikh-zayed-6-october.html" class="hover:text-sky-400 transition">ونش الشيخ زايد و6 أكتوبر</a></li>
+            <li><a href="/blog/winch-nasr-city.html" class="hover:text-sky-400 transition">ونش مدينة نصر ومصر الجديدة</a></li>
+            <li><a href="/blog/winch-maadi.html" class="hover:text-sky-400 transition">ونش المعادي والأوتوستراد</a></li>
+            <li><a href="/blog/winch-giza-haram.html" class="hover:text-sky-400 transition">ونش الجيزة والهرم وفيصل</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-black text-amber-400 uppercase mb-4">بيانات الاتصال والقوانين</h3>
+          <ul class="space-y-2.5 text-sm text-slate-300">
+            <li>الهاتف الموحد: <a href="tel:{PHONE}" class="text-amber-400 font-bold" dir="ltr">{PHONE}</a></li>
+            <li>البريد الرسمي: <a href="mailto:{EMAIL}" class="text-sky-400 hover:underline">{EMAIL}</a></li>
+            <li>ساعات العمل: 24 ساعة يوميا / 7 أيام</li>
+            <li><a href="/contact.html" class="hover:text-sky-400 transition">نموذج الطلب السريع</a></li>
+            <li><a href="/privacy-policy.html" class="hover:text-sky-400 transition">سياسة الخصوصية</a></li>
+            <li><a href="/terms.html" class="hover:text-sky-400 transition">الشروط والأحكام</a></li>
+          </ul>
         </div>
       </div>
 
-      <div class="footer-links">
-        <h4>روابط سريعة</h4>
-        <a href="{p}index.html">الرئيسية</a>
-        <a href="{p}services.html">خدمات الإنقاذ</a>
-        <a href="{p}coverage.html">مناطق التغطية</a>
-        <a href="{p}pricing.html">دليل الأسعار الشفاف</a>
-        <a href="{p}blog/index.html">مقالات ودليل الإنقاذ</a>
-        <a href="{p}about.html">من نحن</a>
-        <a href="{p}contact.html">اتصل بنا</a>
-      </div>
-
-      <div class="footer-links">
-        <h4>أهم مناطق التغطية</h4>
-        <a href="{p}blog/winch-daeri-cairo.html">ونش الطريق الدائري</a>
-        <a href="{p}blog/winch-tagamoa-new-cairo.html">ونش التجمع الخامس والقاهرة الجديدة</a>
-        <a href="{p}blog/winch-sheikh-zayed-6-october.html">ونش الشيخ زايد و6 أكتوبر</a>
-        <a href="{p}blog/winch-nasr-city.html">ونش مدينة نصر</a>
-        <a href="{p}blog/winch-maadi.html">ونش المعادي والأوتوستراد</a>
-        <a href="{p}blog/winch-suez-road.html">ونش طريق السويس الصحراوي</a>
-        <a href="{p}blog/winch-alex-desert-road.html">ونش طريق مصر إسكندرية الصحراوي</a>
-      </div>
-
-      <div class="footer-contact">
-        <h4>تواصل مباشر 24 ساعة</h4>
-        <div class="footer-contact-item">
-          <span>📞</span> <a href="tel:{PHONE}" style="color: #f0b429; font-weight: 800; text-decoration: none;"><span dir="ltr">{PHONE}</span></a>
-        </div>
-        <div class="footer-contact-item">
-          <span>💬</span> <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" style="color: #25d366; font-weight: 700; text-decoration: none;">مراسلة واتساب فورية</a>
-        </div>
-        <div class="footer-contact-item">
-          <span>📧</span> <span>{EMAIL}</span>
-        </div>
-        <div class="footer-contact-item">
-          <span>🕐</span> <span>خدمة متواصلة 24/7 طوال أيام السنة</span>
-        </div>
-        <div class="footer-contact-item">
-          <span>⚡</span> <span>سرعة وصول قياسية: 15 - 20 دقيقة</span>
-        </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>© 2026 {BRAND_NAME} — جميع الحقوق محفوظة لتقديم خدمات إنقاذ ونقل السيارات في مصر.</p>
+        <p>فحص ومساعدة فورية: <a href="tel:{PHONE}" class="text-amber-400 font-bold" dir="ltr">{PHONE}</a></p>
       </div>
     </div>
+  </footer>
 
-    <!-- All Locations SEO Sitemap Grid -->
-    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1);">
-      <h4 style="color: #f0b429; font-size: 14px; margin-bottom: 12px; font-weight: 700;">دليل خدمات ونش الإنقاذ في كافة المدن والمحاور:</h4>
-      <div style="display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: #94a3b8;">
-        <a href="{p}blog/winch-tagamoa-new-cairo.html" style="color: #cbd5e1; text-decoration: none;">ونش التجمع الخامس</a> •
-        <a href="{p}blog/winch-suez-road.html" style="color: #cbd5e1; text-decoration: none;">ونش طريق السويس</a> •
-        <a href="{p}blog/winch-shorouk-badr.html" style="color: #cbd5e1; text-decoration: none;">ونش الشروق وبدر</a> •
-        <a href="{p}blog/winch-new-capital.html" style="color: #cbd5e1; text-decoration: none;">ونش العاصمة الإدارية</a> •
-        <a href="{p}blog/winch-rehab-madinaty.html" style="color: #cbd5e1; text-decoration: none;">ونش الرحاب ومدينتي</a> •
-        <a href="{p}blog/winch-sheikh-zayed-6-october.html" style="color: #cbd5e1; text-decoration: none;">ونش الشيخ زايد و6 أكتوبر</a> •
-        <a href="{p}blog/winch-nasr-city.html" style="color: #cbd5e1; text-decoration: none;">ونش مدينة نصر</a> •
-        <a href="{p}blog/winch-heliopolis-masr-gedida.html" style="color: #cbd5e1; text-decoration: none;">ونش مصر الجديدة</a> •
-        <a href="{p}blog/winch-maadi.html" style="color: #cbd5e1; text-decoration: none;">ونش المعادي</a> •
-        <a href="{p}blog/winch-mokattam.html" style="color: #cbd5e1; text-decoration: none;">ونش المقطم والهضبة</a> •
-        <a href="{p}blog/winch-giza-haram.html" style="color: #cbd5e1; text-decoration: none;">ونش الجيزة والهرم وفيصل</a> •
-        <a href="{p}blog/winch-alex-desert-road.html" style="color: #cbd5e1; text-decoration: none;">ونش طريق إسكندرية الصحراوي</a> •
-        <a href="{p}blog/winch-daeri-cairo.html" style="color: #cbd5e1; text-decoration: none;">ونش الطريق الدائري</a> •
-        <a href="{p}blog/winch-downtown-cairo.html" style="color: #cbd5e1; text-decoration: none;">ونش وسط البلد والزمالك</a> •
-        <a href="{p}blog/winch-shobra.html" style="color: #cbd5e1; text-decoration: none;">ونش شبرا ومظلات</a> •
-        <a href="{p}blog/winch-obour-city.html" style="color: #cbd5e1; text-decoration: none;">ونش مدينة العبور</a> •
-        <a href="{p}blog/winch-salam-herfeyein-nahda.html" style="color: #cbd5e1; text-decoration: none;">ونش السلام والحرفيين</a> •
-        <a href="{p}blog/winch-enqaz-cairo.html" style="color: #cbd5e1; text-decoration: none;">ونش إنقاذ القاهرة الكبرى</a> •
-        <a href="{p}blog/agrab-winch-qarib-meni.html" style="color: #cbd5e1; text-decoration: none;">أقرب ونش سيارات قريب مني</a> •
-        <a href="{p}blog/ar5as-winch-enqaz-misr.html" style="color: #cbd5e1; text-decoration: none;">أرخص ونش إنقاذ في مصر</a> •
-        <a href="{p}blog/winch-offers-discounts-cairo.html" style="color: #cbd5e1; text-decoration: none;">عروض وأسعار الأوناش</a> •
-        <a href="{p}blog/emergency-breakdown-tips.html" style="color: #cbd5e1; text-decoration: none;">نصائح أعطال الطرق السريعة</a>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>© 2026 {BRAND_NAME} — أسرع وأوثق ونش إنقاذ سيارات في مصر — جميع الحقوق محفوظة.</p>
-      <div style="display: flex; gap: 16px;">
-        <a href="{p}privacy-policy.html">سياسة الخصوصية</a>
-        <a href="{p}sitemap.xml">خريطة الموقع</a>
-      </div>
+  <!-- Fixed Bottom Mobile Emergency Action Dock -->
+  <div class="fixed bottom-0 inset-x-0 z-50 lg:hidden bg-navy-950/95 backdrop-blur-md border-t border-sky-500/30 p-2.5 shadow-2xl">
+    <div class="max-w-md mx-auto grid grid-cols-2 gap-2.5">
+      <a href="tel:{PHONE}" class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs sm:text-sm min-h-[46px] whitespace-nowrap shadow">
+        {SVG_PHONE}
+        <span dir="ltr">{PHONE}</span>
+      </a>
+      <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-emerald-700 text-white font-black text-xs sm:text-sm min-h-[46px] whitespace-nowrap shadow">
+        {SVG_WA}
+        <span>لوكيشن واتساب</span>
+      </a>
     </div>
   </div>
-</footer>
 
-<!-- Desktop Floating Buttons -->
-<div class="floating-btns">
-  <a class="float-btn whatsapp" href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" title="راسلنا عبر واتساب">
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.654-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </a>
-  <a class="float-btn phone" href="tel:{PHONE}" title="اتصل فوراً">
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-  </a>
-</div>
-
-<!-- Mobile High-Conversion Emergency Bottom Bar -->
-<div class="mobile-bottom-bar">
-  <div class="bar-inner">
-    <a href="tel:{PHONE}" class="bar-btn bar-call">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-      <span>اتصال فوري: <span dir="ltr">{PHONE}</span></span>
-    </a>
-    <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="bar-btn bar-whatsapp">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.654-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      <span>واتساب</span>
-    </a>
-  </div>
-</div>
-
-<script>
-  // Mobile Nav Toggle
-  const navToggle = document.getElementById('navToggle');
-  const navMenu = document.getElementById('navMenu');
-  if (navToggle && navMenu) {{
-    navToggle.addEventListener('click', () => {{
-      navMenu.classList.toggle('active');
-    }});
-  }}
-</script>
+  <script src="/assets/js/site.js?v=202604" defer></script>
 </body>
-</html>
-"""
+</html>"""
 
-def generate_breadcrumbs_html(items, is_subfolder=False):
-    p = "../" if is_subfolder else ""
-    breadcrumbs_list = []
-    html_items = []
-    
-    for idx, (name, url) in enumerate(items, 1):
-        if url:
-            full_url = f"{DOMAIN}/{url.lstrip('/')}"
-            html_items.append(f'<li><a href="{p}{url}">{name}</a></li>')
-            breadcrumbs_list.append({
+
+def _normalize_href(href: str) -> str:
+    if not href:
+        return None
+    if href in ("index.html", "../index.html", "./"):
+        return "/"
+    if href.endswith("/index.html"):
+        return "/" + href[:-10] if not href.startswith("/") else href[:-10]
+    return href if href.startswith("/") or href.startswith("http") else f"/{href}"
+
+
+def generate_breadcrumbs_html(items, is_subfolder: bool = False) -> str:
+    html_parts = []
+    schema_items = []
+    for idx, (label, raw_href) in enumerate(items, 1):
+        href = _normalize_href(raw_href)
+        if href:
+            full_url = href if href.startswith("http") else f"{DOMAIN}{href}"
+            html_parts.append(
+                f'<a href="{href}" class="text-sky-700 hover:text-sky-900 font-bold underline-offset-4 hover:underline">{label}</a>'
+            )
+            schema_items.append({
                 "@type": "ListItem",
                 "position": idx,
-                "name": name,
-                "item": full_url
+                "name": label,
+                "item": full_url,
             })
         else:
-            html_items.append(f'<li><span aria-current="page">{name}</span></li>')
-            breadcrumbs_list.append({
+            html_parts.append(f'<span class="text-slate-700 font-bold">{label}</span>')
+            schema_items.append({
                 "@type": "ListItem",
                 "position": idx,
-                "name": name
+                "name": label,
             })
 
-    schema = {
+    sep = '<span class="mx-2 text-slate-400" aria-hidden="true">/</span>'
+    schema = json.dumps({
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
-        "itemListElement": breadcrumbs_list
-    }
+        "itemListElement": schema_items,
+    }, ensure_ascii=False)
 
-    html = f"""
-  <div class="container">
-    <nav class="breadcrumbs" aria-label="مسار التنقل">
-      <ol>
-        {''.join(html_items)}
-      </ol>
-    </nav>
-  </div>
-  <script type="application/ld+json">
-  {json.dumps(schema, ensure_ascii=False, indent=2)}
-  </script>
-"""
-    return html
+    return f"""  <nav aria-label="مسار التنقل" class="bg-slate-100 border-b border-slate-200 mt-16">
+    <div class="max-w-7xl mx-auto px-4 py-3 text-xs sm:text-sm flex flex-wrap items-center">
+      {sep.join(html_parts)}
+    </div>
+  </nav>
+  <script type="application/ld+json">{schema}</script>"""
 
-def generate_local_business_schema(page_title, page_url, service_name=None, area_name=None):
-    schema = {
+
+def generate_local_business_schema(page_name: str, canonical_url: str, area_name: str = "القاهرة والجيزة ومصر") -> str:
+    payload = {
         "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "WebSite",
-                "@id": f"{DOMAIN}/#website",
-                "url": DOMAIN,
-                "name": BRAND_NAME,
-                "description": BRAND_FULL,
-                "inLanguage": "ar-EG"
+        "@type": ["AutoTowingService", "EmergencyService", "LocalBusiness"],
+        "@id": f"{DOMAIN}/#business",
+        "name": BRAND_NAME,
+        "alternateName": [BRAND_SHORT, "ونش إنقاذ السعيد طه النجار", "El Saeed Towing Egypt"],
+        "description": "أسرع خدمة ونش إنقاذ سيارات هيدروليك وسطحة في القاهرة الكبرى والجيزة وجميع المحاور السريعة في مصر 24 ساعة.",
+        "url": canonical_url,
+        "telephone": PHONE_TEL,
+        "email": EMAIL,
+        "image": f"{DOMAIN}/assets/images/winch-og-banner.webp",
+        "logo": f"{DOMAIN}/assets/images/logo_sm.webp",
+        "priceRange": "$$",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Cairo & Giza",
+            "addressRegion": "Greater Cairo",
+            "addressCountry": "EG",
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 30.0444,
+            "longitude": 31.2357,
+        },
+        "serviceArea": {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+                "@type": "GeoCoordinates",
+                "latitude": 30.0444,
+                "longitude": 31.2357,
             },
+            "geoRadius": "75000",
+        },
+        "areaServed": [
+            {"@type": "City", "name": "القاهرة"},
+            {"@type": "City", "name": "الجيزة"},
+            {"@type": "City", "name": "القاهرة الجديدة والتجمع الخامس"},
+            {"@type": "City", "name": "الشيخ زايد و6 أكتوبر"},
+            {"@type": "Place", "name": area_name},
+        ],
+        "openingHoursSpecification": [
             {
-                "@type": "AutoTowingService",
-                "@id": f"{DOMAIN}/#service",
-                "name": BRAND_NAME,
-                "url": page_url,
-                "telephone": PHONE_TEL,
-                "email": EMAIL,
-                "priceRange": "$$",
-                "image": f"{DOMAIN}/assets/images/winch-og-banner.webp",
-                "description": f"{BRAND_NAME} - أسرع ونش إنقاذ وسحب سيارات 24 ساعة في مصر. نصلك أينما كنت خلال 15 دقيقة بأحدث المعدات الهيدروليكية.",
-                "openingHoursSpecification": {
-                    "@type": "OpeningHoursSpecification",
-                    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-                    "opens": "00:00",
-                    "closes": "23:59"
-                },
-                "areaServed": [
-                    {"@type": "City", "name": "Cairo"},
-                    {"@type": "City", "name": "Giza"},
-                    {"@type": "City", "name": "New Cairo"},
-                    {"@type": "City", "name": "6th of October"},
-                    {"@type": "City", "name": "Sheikh Zayed"},
-                    {"@type": "City", "name": "Nasr City"},
-                    {"@type": "City", "name": "Heliopolis"},
-                    {"@type": "City", "name": "Maadi"},
-                    {"@type": "AdministrativeArea", "name": "الطريق الدائري ومحور 26 يوليو"},
-                    {"@type": "AdministrativeArea", "name": "طريق السويس وطريق الإسماعيلية"},
-                    {"@type": "AdministrativeArea", "name": "طريق مصر إسكندرية الصحراوي"}
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                    "Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"
                 ],
-                "serviceType": [
-                    "ونش إنقاذ سيارات",
-                    "سحب ونقل سيارات معطلة وحوادث",
-                    "إنقاذ سيارات الملاكي والـ SUV",
-                    "أوناش هيدروليكية متطورة",
-                    "خدمة طوارئ وإنقاذ الطرق السريعة 24 ساعة"
-                ]
+                "opens": "00:00",
+                "closes": "23:59",
             }
-        ]
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": PHONE_TEL,
+            "contactType": "emergency service",
+            "areaServed": "EG",
+            "availableLanguage": ["Arabic", "English"],
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "reviewCount": "418",
+        },
     }
-    return f"""<script type="application/ld+json">
-{json.dumps(schema, ensure_ascii=False, indent=2)}
-</script>"""
+    return f'<script type="application/ld+json">{json.dumps(payload, ensure_ascii=False)}</script>'
 
-def generate_faq_schema(faq_items):
-    entities = []
-    for q, a in faq_items:
-        entities.append({
+
+def generate_website_schema() -> str:
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": BRAND_NAME,
+        "url": f"{DOMAIN}/",
+        "inLanguage": "ar-EG",
+    }
+    return f'<script type="application/ld+json">{json.dumps(payload, ensure_ascii=False)}</script>'
+
+
+def generate_faq_schema(faqs) -> str:
+    entries = []
+    for q, a in faqs:
+        entries.append({
             "@type": "Question",
             "name": q,
-            "acceptedAnswer": {
-                "@type": "Answer",
-                "text": a
-            }
+            "acceptedAnswer": {"@type": "Answer", "text": a},
         })
-    schema = {
+    payload = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": entities
+        "mainEntity": entries,
     }
-    return f"""<script type="application/ld+json">
-{json.dumps(schema, ensure_ascii=False, indent=2)}
-</script>"""
+    return f'<script type="application/ld+json">{json.dumps(payload, ensure_ascii=False)}</script>'
 
-def generate_video_schema(title, desc, upload_date, duration, embed_url, content_url, thumbnail_url):
-    schema = {
+
+def generate_article_schema(headline: str, description: str, canonical_url: str, image_url: str, date_iso: str = "2026-04-12") -> str:
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": headline,
+        "description": description,
+        "mainEntityOfPage": canonical_url,
+        "image": image_url,
+        "datePublished": f"{date_iso}T08:00:00+02:00",
+        "dateModified": "2026-04-20T10:00:00+02:00",
+        "inLanguage": "ar-EG",
+        "author": {"@type": "Organization", "name": BRAND_NAME, "url": f"{DOMAIN}/"},
+        "publisher": {
+            "@type": "Organization",
+            "name": BRAND_NAME,
+            "logo": {"@type": "ImageObject", "url": f"{DOMAIN}/assets/images/logo_sm.webp"},
+        },
+    }
+    return f'<script type="application/ld+json">{json.dumps(payload, ensure_ascii=False)}</script>'
+
+
+def generate_video_schema(title: str, desc: str, upload_date: str, duration: str, embed_url: str, content_url: str, thumbnail_url: str) -> str:
+    payload = {
         "@context": "https://schema.org",
         "@type": "VideoObject",
         "name": title,
         "description": desc,
-        "thumbnailUrl": thumbnail_url,
+        "thumbnailUrl": [thumbnail_url],
         "uploadDate": upload_date,
         "duration": duration,
+        "contentUrl": content_url,
         "embedUrl": embed_url,
-        "contentUrl": content_url
+        "publisher": {
+            "@type": "Organization",
+            "name": BRAND_NAME,
+            "logo": {"@type": "ImageObject", "url": f"{DOMAIN}/assets/images/logo_sm.webp"},
+        },
     }
-    return f"""<script type="application/ld+json">
-{json.dumps(schema, ensure_ascii=False, indent=2)}
-</script>"""
+    return f'<script type="application/ld+json">{json.dumps(payload, ensure_ascii=False)}</script>'
