@@ -8,6 +8,11 @@ from build_elsaeed_helpers import (
     SVG_PHONE, SVG_WA, get_head, get_header, get_footer,
     generate_breadcrumbs_html, generate_local_business_schema, generate_faq_schema
 )
+from diagram_assets import (
+    get_hydraulic_safety_diagram_svg,
+    get_network_hub_diagram_svg,
+    get_dispatch_timeline_diagram_svg
+)
 
 
 def _cta_banner(heading: str, sub: str) -> str:
@@ -97,8 +102,13 @@ def build_services_page():
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
       {cards_html}
+    </div>
+
+    <div class="mb-10">
+      <h2 class="text-xl sm:text-2xl font-black text-slate-950 mb-4 text-center">مقارنة الأمان الهندسية: سطحة السعيد 11° مقابل السحب التقليدي</h2>
+      {get_hydraulic_safety_diagram_svg()}
     </div>
 
     <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm mb-10">
@@ -234,6 +244,11 @@ def build_coverage_page():
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
       {area_cards}
+    </div>
+
+    <div class="bg-[#071121] rounded-3xl p-6 mb-10 border border-sky-500/25">
+      <h2 class="text-xl font-black text-white mb-4 text-center">خريطة شبكة الارتكاز الثمانية حول القاهرة والجيزة</h2>
+      {get_network_hub_diagram_svg()}
     </div>
 
     <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
@@ -421,6 +436,11 @@ def build_about_page():
     <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white mb-10">
       <img src="/assets/images/winch-hero-fleet.webp" alt="ونش هيدروليك السعيد أثناء تحميل سيارة سيدان" width="800" height="600" class="w-full max-h-[420px] object-cover">
       <div class="p-5 bg-navy-900 text-slate-200 text-sm font-bold">أسطول السعيد للإنقاذ السريع — انتشار فعلي في القاهرة الكبرى والجيزة والطرق السريعة 24 ساعة.</div>
+    </div>
+
+    <div class="mb-10">
+      <h2 class="text-xl font-black text-slate-950 mb-4 text-center">مراحل تشغيل وإنقاذ السعيد من الاتصال للتسليم</h2>
+      {get_dispatch_timeline_diagram_svg()}
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">

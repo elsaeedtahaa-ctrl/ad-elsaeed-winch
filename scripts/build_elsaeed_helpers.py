@@ -133,13 +133,13 @@ def get_header(active_page: str = "home", is_subfolder: bool = False) -> str:
 
     return f"""  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 focus:z-[90] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-amber-400 focus:text-slate-950 focus:font-extrabold">تخطى إلى المحتوى</a>
 
-  <header class="fixed top-0 inset-x-0 z-50 h-16 bg-navy-950/95 backdrop-blur-md border-b border-sky-500/20 shadow-lg">
-    <div class="max-w-7xl mx-auto h-full px-4 flex items-center justify-between gap-3">
-      <a href="/" class="flex items-center gap-2 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-lg">
-        <img src="/assets/images/logo_sm.webp" alt="شعار ونش السعيد" width="38" height="38" class="w-9 h-9 rounded-lg border border-sky-400/40 shrink-0">
+  <header class="fixed top-0 inset-x-0 z-50 h-16 sm:h-[68px] bg-navy-950/95 backdrop-blur-md border-b border-sky-500/25 shadow-lg">
+    <div class="max-w-7xl mx-auto h-full px-3 sm:px-4 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="/" class="flex items-center gap-2 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-xl">
+        <img src="/assets/images/logo_sm.webp" alt="شعار ونش إنقاذ السعيد الرسمي" width="44" height="44" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl border border-amber-400/50 shadow-md group-hover:scale-105 transition shrink-0">
         <div class="leading-tight min-w-0">
-          <span class="block text-xs sm:text-base font-black text-white group-hover:text-amber-400 transition whitespace-nowrap">{BRAND_NAME}</span>
-          <span class="hidden sm:block text-[11px] font-bold text-sky-400">طوارئ 24 ساعة في مصر</span>
+          <span class="block text-[11px] sm:text-base font-black text-white group-hover:text-amber-400 transition whitespace-nowrap">{BRAND_NAME}</span>
+          <span class="hidden sm:block text-[11px] font-bold text-sky-400">أسطول هيدروليك 24/7 في مصر</span>
         </div>
       </a>
 
@@ -147,8 +147,8 @@ def get_header(active_page: str = "home", is_subfolder: bool = False) -> str:
         {"".join(desktop_links)}
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <a href="tel:{PHONE}" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow transition min-h-[40px]" aria-label="اتصل فورا برقم ونش السعيد {PHONE}">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <a href="tel:{PHONE}" class="btn-shimmer inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] sm:text-sm shadow-md transition min-h-[38px] sm:min-h-[40px]" aria-label="اتصل فورا برقم ونش السعيد {PHONE}">
           {SVG_PHONE}
           <span class="hidden sm:inline">اتصل:</span>
           <span dir="ltr">{PHONE}</span>
@@ -170,7 +170,7 @@ def get_header(active_page: str = "home", is_subfolder: bool = False) -> str:
       <div>
         <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-700/80">
           <div class="flex items-center gap-2.5">
-            <img src="/assets/images/logo_sm.webp" alt="شعار ونش السعيد" width="36" height="36" class="w-9 h-9 rounded-lg border border-sky-400/40">
+            <img src="/assets/images/logo.webp" alt="شعار ونش إنقاذ السعيد" width="48" height="48" class="w-12 h-12 rounded-xl border border-amber-400/40 shadow">
             <div>
               <p class="font-black text-white text-sm">{BRAND_NAME}</p>
               <p class="text-[11px] font-bold text-sky-400">استجابة خلال 15 دقيقة</p>
@@ -208,9 +208,9 @@ def get_footer(is_subfolder: bool = False) -> str:
     <div class="max-w-7xl mx-auto px-4">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
         <div>
-          <a href="/" class="inline-flex items-center gap-2.5 mb-4">
-            <img src="/assets/images/logo_sm.webp" alt="شعار ونش السعيد" width="40" height="40" class="w-10 h-10 rounded-lg border border-sky-400/40" loading="lazy">
-            <span class="text-lg font-black text-white">{BRAND_NAME}</span>
+          <a href="/" class="inline-flex items-center gap-3 mb-4 group">
+            <img src="/assets/images/logo.webp" alt="شعار ونش إنقاذ السعيد" width="52" height="52" class="w-13 h-13 rounded-xl border border-amber-400/45 shadow-md" loading="lazy">
+            <span class="text-lg font-black text-white group-hover:text-amber-400 transition">{BRAND_NAME}</span>
           </a>
           <p class="text-sm text-slate-300 leading-relaxed mb-4">
             أسرع خدمة ونش إنقاذ سيارات هيدروليك وسطحة في القاهرة والجيزة والمحافظات على مدار 24 ساعة بأسعار واضحة ووصول خلال 15 دقيقة.

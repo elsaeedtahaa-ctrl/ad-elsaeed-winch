@@ -16,6 +16,12 @@ import data_elsaeed_cairo_east_central as ec
 import data_elsaeed_giza_west_newcities as gw
 import data_elsaeed_corridors_governorates as cg
 import data_elsaeed_guides_vehicles as gv
+import data_elsaeed_cars_and_micro_zones as cm
+from diagram_assets import (
+    get_dispatch_timeline_diagram_svg,
+    get_hydraulic_safety_diagram_svg,
+    get_network_hub_diagram_svg
+)
 
 
 def _normalize_items():
@@ -36,7 +42,7 @@ def _normalize_items():
             "angle": obj.get("angle", 0),
             "notes": obj.get("notes", ""),
         })
-    for row in (ec.CAIRO_EAST_CENTRAL_45 + gw.GIZA_WEST_42 + cg.CORRIDORS_GOV_42 + gv.GUIDES_VEHICLES_24):
+    for row in (ec.CAIRO_EAST_CENTRAL_45 + gw.GIZA_WEST_42 + cg.CORRIDORS_GOV_42 + gv.GUIDES_VEHICLES_24 + cm.CARS_AND_MICRO_90):
         slug, title, h1, cat, zone, eta, img, alt, landmarks, workshops, risk, angle = row
         items.append({
             "slug": slug,
@@ -374,6 +380,20 @@ def _build_unique_prose(item, all_items, seed: int):
     secC_block = f"<h2>{secC_heads[v4]}</h2>\n{secC_bodies[v6]}"
     middle_flow = f"{secA_block}\n{secB_block}\n{secC_block}" if (seed % 2 == 0) else f"{secA_block}\n{secC_block}\n{secB_block}"
 
+    diag_choice = seed % 3
+    diag_html = (
+        get_dispatch_timeline_diagram_svg() if diag_choice == 0 else (
+            get_hydraulic_safety_diagram_svg() if diag_choice == 1 else get_network_hub_diagram_svg()
+        )
+    )
+    diag_caption = (
+        f"مخطط تسلسل مراحل إنقاذ السعيد لنطاق {zone} حتى الوصول الآمن:"
+        if diag_choice == 0 else (
+            f"مقارنة هندسية لرفع سيارات {zone} عبر سطحة 11° مقابل السحب التقليدي:"
+            if diag_choice == 1 else f"توزيع نقاط ارتكاز السعيد المرتبطة بنطاق {zone}:"
+        )
+    )
+
     html_body = f"""
       <p class="lead text-base sm:text-lg font-medium text-slate-800 leading-relaxed">{intros[v1]}</p>
       {note_para}
@@ -391,6 +411,11 @@ def _build_unique_prose(item, all_items, seed: int):
       </div>
 
       {middle_flow}
+
+      <div class="my-7">
+        <p class="text-sm font-black text-slate-800 mb-3">{diag_caption}</p>
+        {diag_html}
+      </div>
 
       <h2>{prep_h}</h2>
       {prep_p}
@@ -530,7 +555,7 @@ def build_articles_and_blog_index():
         cards = []
         for it in cat_items:
             cards.append(
-                f'<a href="/blog/{it["slug"]}.html" class="bento-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between group">'
+                f'<a href="/blog/{it["slug"]}.html" data-blog-card data-search-text="{it["h1"]} {it["zone"]} {it["cat"]}" class="kinetic-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between group">'
                 f'<div><div class="relative aspect-[16/10] bg-slate-900 overflow-hidden">'
                 f'<img src="/assets/images/cards/{it["img"]}" alt="{it["alt"]}" width="420" height="262" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition">'
                 f'<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[11px] font-black">{it["eta"]}</span></div>'
@@ -539,10 +564,10 @@ def build_articles_and_blog_index():
                 f'<div class="px-4 pb-3.5 text-xs font-extrabold text-sky-700">قراءة الدليل الكامل ←</div></a>'
             )
         sections_html.append(
-            f'<section id="{anchor_id}" class="mb-12">'
+            f'<section id="{anchor_id}" data-blog-section class="mb-12">'
             f'<div class="flex items-center justify-between border-b border-slate-300 pb-3 mb-6">'
             f'<h2 class="text-xl sm:text-2xl font-black text-slate-950">{cat_name}</h2>'
-            f'<span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold">{len(cat_items)} مقال</span></div>'
+            f'<span data-section-count class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold">{len(cat_items)} مقال</span></div>'
             f'<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">{"".join(cards)}</div>'
             f'</section>'
         )
@@ -569,9 +594,14 @@ def build_articles_and_blog_index():
     <div class="bg-navy-950 text-white rounded-3xl p-6 sm:p-10 mb-10 border border-sky-500/25 shadow-xl">
       <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black mb-3">موسوعة التغطية والإنقاذ السريع</span>
       <h1 class="text-2xl sm:text-4xl font-black text-white mb-3">أدلة ونش إنقاذ السعيد في مصر ({len(items)} منطقة ودليل متخصص)</h1>
-      <p class="text-sm sm:text-base text-slate-300 max-w-3xl mb-6">
-        اختر منطقتك أو الطريق السريع لمعرفة نقاط تمركز أوناش السعيد القريبة، وزمن الوصول المتوقع، وإرشادات السحب الهيدروليكي لحماية سيارتك، أو اطلب النجدة فوراً على <a href="tel:{PHONE}" class="text-amber-400 font-black underline" dir="ltr">{PHONE}</a>.
+      <p class="text-sm sm:text-base text-slate-300 max-w-3xl mb-5">
+        اختر منطقتك، الطريق السريع، أو طراز سيارتك لمعرفة نقاط تمركز أوناش السعيد القريبة، زمن الوصول، وإرشادات الرفع الهيدروليكي، أو اطلب النجدة فوراً على <a href="tel:{PHONE}" class="text-amber-400 font-black underline" dir="ltr">{PHONE}</a>.
       </p>
+      <div class="flex flex-col sm:flex-row gap-3 mb-5 max-w-2xl">
+        <label for="blog-search-input" class="sr-only">ابحث عن منطقتك أو نوع سيارتك</label>
+        <input id="blog-search-input" type="search" placeholder="ابحث باسم منطقتك أو سيارتك (مثال: التجمع، مرسيدس، الدائري، أكتوبر...)" class="flex-1 px-4 py-3 rounded-xl bg-navy-900 border border-sky-400/40 text-white text-sm font-bold focus:outline-none focus:border-amber-400">
+        <span id="blog-search-count" class="px-4 py-3 rounded-xl bg-navy-800 border border-slate-700 text-amber-400 text-sm font-black shrink-0 text-center">{len(items)} دليل متاح</span>
+      </div>
       <div class="flex flex-wrap gap-2">
         {"".join(cat_pills)}
       </div>

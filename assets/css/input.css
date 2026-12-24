@@ -30,7 +30,7 @@
     font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
     line-height: 1.85;
     letter-spacing: 0 !important;
-    background-color: #071121;
+    background-color: #060d1a;
     color: #f8fafc;
     overflow-x: clip;
   }
@@ -45,7 +45,7 @@
   }
 }
 
-/* Signature Interactive Keyword Highlight & Hover Shifts */
+/* Word Highlight Hover Accents */
 .word-accent-gold {
   color: #fbbf24;
   transition: color 0.25s ease;
@@ -62,24 +62,85 @@
   color: #fbbf24;
 }
 
-/* Interactive Navy & Gold Step Track Cards (Distinct from Site 1.0) */
-.elsaeed-step-node {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+/* GPU-Composited Kinetic Shimmer on Primary CTAs */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
 }
-.elsaeed-step-node:hover {
-  transform: translateY(-4px);
-  border-color: rgba(56, 189, 248, 0.55);
-  box-shadow: 0 14px 32px rgba(2, 132, 199, 0.16);
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.38) 50%, transparent 80%);
+  transform: translateX(-180%);
+  animation: shimmer-glide 3.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
-/* Service Bento Interactive Hover */
+@keyframes shimmer-glide {
+  0%, 55% { transform: translateX(-180%); }
+  100% { transform: translateX(320%); }
+}
+
+/* SVG Animated Flow Dash (Diagram Design Loop < 3Hz calm glide) */
+.svg-flow-line {
+  animation: svg-dash-flow 5s linear infinite;
+}
+
+@keyframes svg-dash-flow {
+  from { stroke-dashoffset: 64; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* Calm Radar Beacon Ring (Hero Telemetry Badge) */
+.radar-ring {
+  animation: radar-pulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes radar-pulse {
+  0% { transform: scale(0.95); opacity: 0.75; }
+  75% { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Kinetic Cards & Stepper Elevation */
+.kinetic-card {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.kinetic-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(2, 132, 199, 0.55);
+  box-shadow: 0 20px 38px rgba(7, 17, 33, 0.14);
+}
+
+.elsaeed-step-node {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.elsaeed-step-node:hover {
+  transform: translateY(-5px);
+  border-color: rgba(245, 158, 11, 0.65);
+  box-shadow: 0 18px 36px rgba(2, 132, 199, 0.22);
+}
+
 .bento-card {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
 }
 .bento-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(2, 132, 199, 0.45);
-  box-shadow: 0 16px 36px rgba(7, 17, 33, 0.1);
+  transform: translateY(-4px);
+  border-color: rgba(2, 132, 199, 0.5);
+  box-shadow: 0 18px 38px rgba(7, 17, 33, 0.12);
+}
+
+/* Below-fold Progressive Reveal Animation */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Smooth Drag Strip without Visible Scrollbar */
@@ -150,9 +211,19 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .btn-shimmer::after,
+  .svg-flow-line,
+  .radar-ring {
+    animation: none !important;
+  }
   .elsaeed-step-node:hover,
+  .kinetic-card:hover,
   .bento-card:hover {
     transform: none;
+  }
+  .reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
   }
   html {
     scroll-behavior: auto;

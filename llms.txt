@@ -12,7 +12,7 @@
 - [خدمات ونش الإنقاذ والسطحة الهيدروليك](https://elsaeedwinch.com/services.html): سحب الملاكي، السيارات الفارهة والكهربائية EV، انتشال الحوادث ونقل المحافظات.
 - [خريطة ومناطق التغطية بالقاهرة والجيزة](https://elsaeedwinch.com/coverage.html): نقاط الارتكاز الفورية على الدائري والتجمع وأكتوبر وزايد.
 - [دليل الأسعار والتسعير الواضح](https://elsaeedwinch.com/pricing.html): معادلة السعر العادل حسب الكيلومتر ونوع المركبة بدون إكراميات.
-- [أرشيف أدلة المناطق (176 دليل متخصص)](https://elsaeedwinch.com/blog/): تغطية تفصيلية لكل حي ومحور وطريق سريع.
+- [أرشيف أدلة المناطق (269 دليل متخصص)](https://elsaeedwinch.com/blog/): تغطية تفصيلية لكل حي ومحور وطريق سريع.
 - [عن شركة ونش السعيد](https://elsaeedwinch.com/about.html)
 - [اتصل بنا](https://elsaeedwinch.com/contact.html)
 - [الملف التفصيلي الكامل للذكاء الاصطناعي](https://elsaeedwinch.com/llms-full.txt)
