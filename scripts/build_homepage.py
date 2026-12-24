@@ -57,7 +57,7 @@ def build_homepage():
             "sedan",
             "الملاكي والسيدان",
             "سطحة هيدروليك مرنة تدخل الشوارع السكنية الضيقة وترفع السيارة دون ملامسة الشاسيه أو الأكصدام الأمامي.",
-            "/assets/images/winch-hero-fleet.webp",
+            "/assets/images/thumbs/winch-hero-fleet.webp",
             "رفع سيارة سيدان فضية على سطح ونش السعيد الهيدروليكي بزاوية مائلة",
             "حماية كاملة لفتيس الأوتوماتيك وCVT",
             "4 أحزمة تثبيت ناعمة للإطارات",
@@ -323,40 +323,51 @@ def build_homepage():
     <section class="relative overflow-hidden bg-[#060d1a] py-10 lg:py-16 border-b border-sky-500/25">
       <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(14,165,233,0.18),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(245,158,11,0.12),transparent_50%)] pointer-events-none" aria-hidden="true"></div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- RIGHT COLUMN: BRAND, HEADLINE, SHIMMER CTAs, STATS -->
-        <div class="lg:col-span-6 space-y-5">
+      <div class="relative z-10 max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <!-- 1. VIVID FRAMED FLEET IMAGE (1st on Mobile for instant Hero LCP, Top-Left on Desktop RTL grid!) -->
+        <div class="lg:col-span-6 lg:col-start-7 lg:row-start-1">
+          <div class="relative rounded-3xl overflow-hidden border-2 border-sky-400/40 shadow-2xl bg-navy-900">
+            <picture>
+              <source media="(max-width: 767px)" srcset="/assets/images/hero-bg-mobile.webp" width="560" height="315">
+              <img src="/assets/images/hero-bg-pro.webp" alt="أسطول أوناش السعيد الهيدروليكية في القاهرة والجيزة جاهز للانطلاق" width="900" height="506" fetchpriority="high" decoding="sync" class="w-full aspect-[16/9] object-cover">
+            </picture>
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-950/70 to-transparent px-4 py-2.5 flex items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-black text-white">أسطول السعيد — جاهزية 24 ساعة في القاهرة والجيزة</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-black shrink-0" dir="ltr">{PHONE}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. HEADLINE, LOGO & PRIMARY CTAs (2nd on Mobile directly under truck row, Full Right Column on Desktop RTL!) -->
+        <div class="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:row-span-2 space-y-4 sm:space-y-5">
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-extrabold">
-            <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
-              <span class="radar-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
-            </span>
+            <span class="inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400" aria-hidden="true"></span>
             <span>نقاط ارتكاز نشطة الآن — الوصول خلال 15 إلى 20 دقيقة</span>
           </div>
 
-          <div class="flex items-center gap-3.5 pt-1">
-            <img src="/assets/images/logo_sm.webp" alt="درع ونش إنقاذ السعيد" width="60" height="60" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border-2 border-amber-400/60 shadow-xl shrink-0">
+          <div class="flex items-center gap-3.5">
+            <img src="/assets/images/logo_sm.webp" alt="درع ونش إنقاذ السعيد" width="56" height="56" class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl border-2 border-amber-400/60 shadow-xl shrink-0">
             <div>
               <span class="block text-xs font-extrabold text-amber-400 uppercase">الخدمة الرسمية المباشرة بدون وسطاء</span>
               <p class="text-sm sm:text-base font-black text-white m-0">{BRAND_NAME} — طوارئ مصر 24/7</p>
             </div>
           </div>
 
-          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-snug">
+          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-snug">
             أقرب <span class="word-accent-gold">ونش إنقاذ سيارات</span> بمصر بسطحات <span class="word-accent-cyan">هيدروليك 11°</span> من السعيد
           </h1>
 
-          <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
+          <p class="text-sm sm:text-lg text-slate-200 leading-relaxed">
             تعطلت سيارتك على الدائري أو في أحياء القاهرة والجيزة؟ فريق <strong>{BRAND_NAME}</strong> يوجه لك أقرب سطحة مجهزة فوراً لحماية الفتيس الأوتوماتيك والبطارية السفلية بتسعير نهائي دون إكراميات على
             <a href="tel:{PHONE}" class="text-amber-400 font-black underline underline-offset-4" dir="ltr">{PHONE}</a>.
           </p>
 
           <div class="flex flex-wrap gap-3 pt-1">
-            <a href="tel:{PHONE}" class="btn-shimmer inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base shadow-xl transition min-h-[52px]">
+            <a href="tel:{PHONE}" class="btn-shimmer inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 sm:py-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow-xl transition min-h-[48px]">
               {SVG_PHONE}
               <span>اتصل فوراً: <span dir="ltr">{PHONE}</span></span>
             </a>
-            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-black text-base shadow-xl transition min-h-[52px]">
+            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3.5 sm:py-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-black text-sm sm:text-base shadow-xl transition min-h-[48px]">
               {SVG_WA}
               <span>إرسال اللوكيشن GPS</span>
             </a>
@@ -364,37 +375,26 @@ def build_homepage():
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
             <div class="bg-navy-900/90 border border-sky-500/25 rounded-xl p-3 text-center">
-              <span class="block text-xl font-black text-amber-400">15 د</span>
+              <span class="block text-lg sm:text-xl font-black text-amber-400">15 د</span>
               <span class="text-xs font-bold text-slate-300">متوسط الوصول</span>
             </div>
             <div class="bg-navy-900/90 border border-sky-500/25 rounded-xl p-3 text-center">
-              <span class="block text-xl font-black text-sky-400">+269</span>
+              <span class="block text-lg sm:text-xl font-black text-sky-400">+269</span>
               <span class="text-xs font-bold text-slate-300">دليل منطقة وسيارة</span>
             </div>
             <div class="bg-navy-900/90 border border-sky-500/25 rounded-xl p-3 text-center">
-              <span class="block text-xl font-black text-amber-400">11° فلات</span>
+              <span class="block text-lg sm:text-xl font-black text-amber-400">11° فلات</span>
               <span class="text-xs font-bold text-slate-300">نزول هيدروليك كامل</span>
             </div>
             <div class="bg-navy-900/90 border border-sky-500/25 rounded-xl p-3 text-center">
-              <span class="block text-xl font-black text-emerald-400">0% خفية</span>
+              <span class="block text-lg sm:text-xl font-black text-emerald-400">0% خفية</span>
               <span class="text-xs font-bold text-slate-300">بلا إكراميات إجبارية</span>
             </div>
           </div>
         </div>
 
-        <!-- LEFT COLUMN: VIVID FRAMED FLEET IMAGE + LIVE INTERACTIVE CALCULATOR -->
-        <div class="lg:col-span-6 space-y-4">
-          <div class="relative rounded-3xl overflow-hidden border-2 border-sky-400/40 shadow-2xl bg-navy-900">
-            <picture>
-              <source media="(max-width: 767px)" srcset="/assets/images/hero-bg-mobile.webp" width="560" height="315">
-              <img src="/assets/images/hero-bg-pro.webp" alt="أسطول أوناش السعيد الهيدروليكية في القاهرة والجيزة جاهز للانطلاق" width="1120" height="630" fetchpriority="high" decoding="sync" class="w-full aspect-[16/9] object-cover">
-            </picture>
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-950/70 to-transparent px-4 py-3 flex items-center justify-between gap-2">
-              <span class="text-xs sm:text-sm font-black text-white">أسطول السعيد — جاهزية 24 ساعة في القاهرة والجيزة</span>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-black shrink-0" dir="ltr">{PHONE}</span>
-            </div>
-          </div>
-
+        <!-- 3. INTERACTIVE ROUTE & FARE CALCULATOR (3rd on Mobile, cleanly nested beneath Fleet Image on Desktop!) -->
+        <div class="lg:col-span-6 lg:col-start-7 lg:row-start-2">
           <div id="calc-form" class="bg-navy-900/95 border border-sky-400/35 rounded-2xl p-5 shadow-2xl space-y-3">
             <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
               <div>
@@ -531,8 +531,8 @@ def build_homepage():
       </div>
     </section>
 
-    <!-- 6. DUAL OPPOSING CONTINUOUS ANIMATED CORRIDORS & ENCYCLOPEDIA HUB (+269 ARTICLES) -->
-    <section class="reveal-item bg-[#060d1a] text-white py-14 border-b border-slate-800">
+    <!-- 6. GPU-COMPOSITED DUAL CORRIDOR CAROUSELS (+269 ARTICLES) -->
+    <section class="bg-[#060d1a] text-white py-14 border-b border-slate-800">
       <div class="max-w-7xl mx-auto px-4 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -544,12 +544,16 @@ def build_homepage():
           </a>
         </div>
 
-        <div id="corridor-track-1" class="no-scrollbar flex gap-4 overflow-x-auto snap-x cursor-grab active:cursor-grabbing pb-2">
-          {_render_cards(corridors_1)}
+        <div id="corridor-wrap-1" class="glide-wrap no-scrollbar overflow-x-auto lg:overflow-hidden cursor-grab active:cursor-grabbing pb-2">
+          <div class="glide-track-fwd flex gap-4 w-max">
+            {_render_cards(corridors_1)}
+          </div>
         </div>
 
-        <div id="corridor-track-2" class="no-scrollbar flex gap-4 overflow-x-auto snap-x cursor-grab active:cursor-grabbing pb-2">
-          {_render_cards(corridors_2)}
+        <div id="corridor-wrap-2" class="glide-wrap no-scrollbar overflow-x-auto lg:overflow-hidden cursor-grab active:cursor-grabbing pb-2">
+          <div class="glide-track-rev flex gap-4 w-max">
+            {_render_cards(corridors_2)}
+          </div>
         </div>
       </div>
     </section>

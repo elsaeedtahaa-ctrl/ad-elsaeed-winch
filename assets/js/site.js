@@ -103,53 +103,23 @@
     });
   }
 
-  // 5. Dual Opposing Smooth Drag Carousels (Zero Visible Scrollbar)
-  function initCarouselTrack(trackId, dirSign, speed) {
-    var track = document.getElementById(trackId);
-    if (!track) return;
-    var isDown = false;
-    var startX = 0;
-    var scrollLeft = 0;
-    var paused = false;
-
-    track.addEventListener('mousedown', function (e) {
+  // 5. Mouse Drag-to-Scroll on Corridor Wrappers (Zero interval, 0 forced reflow!)
+  ['corridor-wrap-1', 'corridor-wrap-2'].forEach(function (id) {
+    var wrap = document.getElementById(id);
+    if (!wrap) return;
+    var isDown = false, startX = 0, scrollLeft = 0;
+    wrap.addEventListener('mousedown', function (e) {
       isDown = true;
-      paused = true;
-      startX = e.pageX - track.offsetLeft;
-      scrollLeft = track.scrollLeft;
+      startX = e.pageX - wrap.offsetLeft;
+      scrollLeft = wrap.scrollLeft;
     });
-    window.addEventListener('mouseup', function () {
-      if (isDown) { isDown = false; setTimeout(function () { paused = false; }, 1200); }
-    });
-    track.addEventListener('mousemove', function (e) {
+    window.addEventListener('mouseup', function () { isDown = false; });
+    wrap.addEventListener('mousemove', function (e) {
       if (!isDown) return;
       e.preventDefault();
-      var x = e.pageX - track.offsetLeft;
-      track.scrollLeft = scrollLeft - (x - startX) * 1.4;
+      wrap.scrollLeft = scrollLeft - ((e.pageX - wrap.offsetLeft) - startX) * 1.3;
     });
-    track.addEventListener('mouseenter', function () { paused = true; });
-    track.addEventListener('mouseleave', function () { paused = false; });
-    track.addEventListener('touchstart', function () { paused = true; }, { passive: true });
-    track.addEventListener('touchend', function () { setTimeout(function () { paused = false; }, 1800); }, { passive: true });
-
-    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduceMotion) {
-      setInterval(function () {
-        if (paused || document.hidden) return;
-        var maxScroll = track.scrollWidth - track.clientWidth;
-        if (maxScroll <= 10) return;
-        if (dirSign < 0) {
-          if (Math.abs(track.scrollLeft) >= maxScroll - 16) track.scrollTo({ left: 0, behavior: 'smooth' });
-          else track.scrollLeft -= speed;
-        } else {
-          if (Math.abs(track.scrollLeft) <= 16) track.scrollTo({ left: -maxScroll, behavior: 'smooth' });
-          else track.scrollLeft += speed;
-        }
-      }, 28);
-    }
-  }
-  initCarouselTrack('corridor-track-1', -1, 1.15);
-  initCarouselTrack('corridor-track-2', 1, 1.0);
+  });
 
   // 6. Interactive Vehicle Spec Switcher Tabs on Homepage
   var vTabs = document.querySelectorAll('[data-vtab]');
@@ -173,27 +143,7 @@
     });
   }
 
-  // 7. Progressive Scroll Reveal for Below-Fold Sections (GPU Safe, Hero stays instant!)
-  if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    var revEls = document.querySelectorAll('.reveal-item');
-    if (revEls.length) {
-      var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting) {
-            en.target.classList.remove('reveal-pending');
-            en.target.classList.add('reveal-visible');
-            obs.unobserve(en.target);
-          }
-        });
-      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
-      revEls.forEach(function (el) {
-        el.classList.add('reveal-pending');
-        obs.observe(el);
-      });
-    }
-  }
-
-  // 8. Instant Client-Side Search Filter inside /blog/ Encyclopedia Hub
+  // 7. Instant Client-Side Search Filter inside /blog/ Encyclopedia Hub
   var blogSearch = document.getElementById('blog-search-input');
   if (blogSearch) {
     var sections = document.querySelectorAll('[data-blog-section]');
@@ -228,7 +178,7 @@
     });
   }
 
-  // 9. Progressive aria-expanded sync on FAQ accordions
+  // 8. Progressive aria-expanded sync on FAQ accordions
   document.querySelectorAll('details').forEach(function (det) {
     var sum = det.querySelector('summary');
     if (!sum) return;

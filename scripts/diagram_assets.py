@@ -18,7 +18,7 @@ def get_dispatch_timeline_diagram_svg() -> str:
     <line x1="500" y1="88" x2="320" y2="88" stroke="#1e3a5f" stroke-width="4" stroke-linecap="round"/>
     <line x1="280" y1="88" x2="100" y2="88" stroke="#1e3a5f" stroke-width="4" stroke-linecap="round"/>
 
-    <path d="M 730 88 L 530 88 M 510 88 L 310 88 M 290 88 L 110 88" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="10 10" class="svg-flow-line" aria-hidden="true"/>
+    <path d="M 730 88 L 530 88 M 510 88 L 310 88 M 290 88 L 110 88" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="10 8" aria-hidden="true"/>
 
     <g>
       <rect x="720" y="24" width="180" height="128" rx="18" fill="url(#tl-bg)" stroke="#f59e0b" stroke-width="2"/>
@@ -66,14 +66,14 @@ def get_network_hub_diagram_svg() -> str:
     <ellipse cx="460" cy="220" rx="215" ry="110" fill="none" stroke="#163a63" stroke-width="1.5"/>
 
     <g stroke="#38bdf8" stroke-width="2.2" fill="none" opacity="0.85">
-      <line x1="460" y1="220" x2="460" y2="58" class="svg-flow-line" stroke-dasharray="8 8"/>
-      <line x1="460" y1="220" x2="735" y2="85" class="svg-flow-line" stroke-dasharray="8 8"/>
-      <line x1="460" y1="220" x2="790" y2="220" class="svg-flow-line" stroke-dasharray="8 8"/>
-      <line x1="460" y1="220" x2="735" y2="355" class="svg-flow-line" stroke-dasharray="8 8"/>
-      <line x1="460" y1="220" x2="460" y2="382" class="svg-flow-line" stroke-dasharray="8 8"/>
-      <line x1="460" y1="220" x2="185" y2="355" class="svg-flow-line" stroke-dasharray="8 8"/>
-      <line x1="460" y1="220" x2="130" y2="220" class="svg-flow-line" stroke-dasharray="8 8"/>
-      <line x1="460" y1="220" x2="185" y2="85" class="svg-flow-line" stroke-dasharray="8 8"/>
+      <line x1="460" y1="220" x2="460" y2="58" stroke-dasharray="8 8"/>
+      <line x1="460" y1="220" x2="735" y2="85" stroke-dasharray="8 8"/>
+      <line x1="460" y1="220" x2="790" y2="220" stroke-dasharray="8 8"/>
+      <line x1="460" y1="220" x2="735" y2="355" stroke-dasharray="8 8"/>
+      <line x1="460" y1="220" x2="460" y2="382" stroke-dasharray="8 8"/>
+      <line x1="460" y1="220" x2="185" y2="355" stroke-dasharray="8 8"/>
+      <line x1="460" y1="220" x2="130" y2="220" stroke-dasharray="8 8"/>
+      <line x1="460" y1="220" x2="185" y2="85" stroke-dasharray="8 8"/>
     </g>
 
     <circle cx="460" cy="220" r="92" fill="#0d1d34" stroke="#f59e0b" stroke-width="3"/>
