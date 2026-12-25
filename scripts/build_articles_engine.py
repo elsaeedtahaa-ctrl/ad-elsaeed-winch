@@ -18,9 +18,9 @@ import data_elsaeed_corridors_governorates as cg
 import data_elsaeed_guides_vehicles as gv
 import data_elsaeed_cars_and_micro_zones as cm
 from diagram_assets import (
-    get_dispatch_timeline_diagram_svg,
-    get_hydraulic_safety_diagram_svg,
-    get_network_hub_diagram_svg
+    get_hydraulic_infographic_card,
+    get_radar_network_infographic_card,
+    get_rescue_flow_cards
 )
 
 
@@ -42,6 +42,12 @@ def _normalize_items():
             "angle": obj.get("angle", 0),
             "notes": obj.get("notes", ""),
         })
+    special_notes = {
+        "winch-6october-beverly-casa-sodic-gates": (
+            "تتطلب كمبوندات بيفرلي هيلز وكازا وسوديك ويست تنسيقاً منظماً عند بوابات الدخول الأمنية مع الالتزام بسرعة السير الهادئة داخل المجمعات السكنية؛ "
+            "لذا يرسل كابتن ونش السعيد بيانات الرخصة واللوحة لغرفة الأمن فور تحركه عبر محور 26 يوليو أو وصلة دهشور لضمان دخول سلس وسحب آمن للسيارات الرياضية والهجينة بزاوية 11 درجة دون أي احتكاك بالمطبات المحددة داخل الكمبوند."
+        ),
+    }
     for row in (ec.CAIRO_EAST_CENTRAL_45 + gw.GIZA_WEST_42 + cg.CORRIDORS_GOV_42 + gv.GUIDES_VEHICLES_24 + cm.CARS_AND_MICRO_90):
         slug, title, h1, cat, zone, eta, img, alt, landmarks, workshops, risk, angle = row
         items.append({
@@ -57,7 +63,7 @@ def _normalize_items():
             "workshops": workshops,
             "risk": risk,
             "angle": angle,
-            "notes": "",
+            "notes": special_notes.get(slug, ""),
         })
     return items
 
@@ -142,7 +148,7 @@ def _build_unique_prose(item, all_items, seed: int):
         ),
     ]
 
-    note_para = f'<p class="font-semibold text-slate-900 bg-sky-50 border-r-4 border-sky-600 p-4 rounded-xl my-4">{custom_note}</p>' if custom_note else ""
+    note_para = f'<p class="font-semibold text-sky-950 bg-sky-50 border-r-4 border-sky-600 p-4 rounded-xl my-4">{custom_note}</p>' if custom_note else ""
 
     cat_context_map = {
         "محاور الطرق السريعة": f"الميزة التنافسية للعمل فوق <strong>{zone}</strong> هي إلمام سائقينا بمداخل الطوارئ ومخارج الكباري قبل حدوث الاختناق، مع تجهيز كل سيارة بإضاءة سقفية قوية وأقماع فسفورية عاكسة.",
@@ -222,13 +228,13 @@ def _build_unique_prose(item, all_items, seed: int):
             f"<p>بعد صعود السيارة بأمان، يتم تثبيت الإطارات بواسطة أربع أحزمة نايلون مقواة ومقاومة للانزلاق دون ملامسة الإكصدامات أو البطارية السفلية في السيارات الكهربائية والهجينة.</p>"
         ),
         (
-            f"<div class=\"overflow-x-auto my-5\"><table class=\"w-full text-sm text-right border-collapse border border-slate-200\">"
-            f"<thead><tr class=\"bg-navy-900 text-white\"><th class=\"p-3\">معيار الأمان الميداني</th><th class=\"p-3\">تطبيق ونش السعيد في {zone}</th></tr></thead>"
-            f"<tbody class=\"divide-y divide-slate-200\">"
-            f"<tr><td class=\"p-3 font-bold\">طبيعة التحدي</td><td class=\"p-3\">{risk}</td></tr>"
-            f"<tr class=\"bg-slate-50\"><td class=\"p-3 font-bold\">زاوية تحميل السطحة</td><td class=\"p-3\">نزول هيدروليكي مسطح لحماية الدفاشير والشاسيه المنخفض</td></tr>"
-            f"<tr><td class=\"p-3 font-bold\">وجهة التوصيل المعتادة</td><td class=\"p-3\">{ws}</td></tr>"
-            f"<tr class=\"bg-slate-50\"><td class=\"p-3 font-bold\">التسعير المعتمد</td><td class=\"p-3\">اتفاق هاتفي نهائي على {PHONE} دون إكراميات إجبارية</td></tr>"
+            f"<div class=\"overflow-x-auto my-5\"><table class=\"w-full text-sm text-right border-collapse border border-slate-200 rounded-xl overflow-hidden\">"
+            f"<thead><tr class=\"bg-sky-800 text-white\"><th class=\"p-3\">معيار الأمان الميداني</th><th class=\"p-3\">تطبيق ونش السعيد في {zone}</th></tr></thead>"
+            f"<tbody class=\"divide-y divide-slate-200 text-slate-800\">"
+            f"<tr><td class=\"p-3 font-bold text-slate-950\">طبيعة التحدي</td><td class=\"p-3\">{risk}</td></tr>"
+            f"<tr class=\"bg-slate-50\"><td class=\"p-3 font-bold text-slate-950\">زاوية تحميل السطحة</td><td class=\"p-3\">نزول هيدروليكي مسطح 11° لحماية الدفاشير والشاسيه المنخفض</td></tr>"
+            f"<tr><td class=\"p-3 font-bold text-slate-950\">وجهة التوصيل المعتادة</td><td class=\"p-3\">{ws}</td></tr>"
+            f"<tr class=\"bg-slate-50\"><td class=\"p-3 font-bold text-slate-950\">التسعير المعتمد</td><td class=\"p-3\">اتفاق هاتفي نهائي على {PHONE} دون إكراميات إجبارية</td></tr>"
             f"</tbody></table></div>"
         ),
         (
@@ -237,8 +243,8 @@ def _build_unique_prose(item, all_items, seed: int):
         ),
         (
             f"<div class=\"grid grid-cols-1 sm:grid-cols-2 gap-4 my-5\">"
-            f"<div class=\"bg-slate-50 border border-slate-200 rounded-xl p-4\"><h3 class=\"text-base font-extrabold text-navy-900 mt-0 mb-1\">تأمين محيط العطل</h3><p class=\"text-sm mb-0\">إضاءة تحذيرية ساطعة وأقماع عاكسة لتلافي خطر {risk} قبل ملامسة السيارة.</p></div>"
-            f"<div class=\"bg-slate-50 border border-slate-200 rounded-xl p-4\"><h3 class=\"text-base font-extrabold text-navy-900 mt-0 mb-1\">التحميل والتسليم</h3><p class=\"text-sm mb-0\">نقل متوازن للإطارات الأربع حتى {ws} وفق <a href=\"/services.html\">مواصفات الخدمة</a>.</p></div>"
+            f"<div class=\"bg-sky-50 border border-sky-200 rounded-xl p-4\"><h3 class=\"text-base font-extrabold text-sky-900 mt-0 mb-1\">تأمين محيط العطل</h3><p class=\"text-sm text-slate-700 mb-0\">إضاءة تحذيرية ساطعة وأقماع عاكسة لتلافي خطر {risk} قبل ملامسة السيارة.</p></div>"
+            f"<div class=\"bg-sky-50 border border-sky-200 rounded-xl p-4\"><h3 class=\"text-base font-extrabold text-sky-900 mt-0 mb-1\">التحميل والتسليم</h3><p class=\"text-sm text-slate-700 mb-0\">نقل متوازن للإطارات الأربع حتى {ws} وفق <a href=\"/services.html\">مواصفات الخدمة</a>.</p></div>"
             f"</div>"
         ),
         (
@@ -310,7 +316,7 @@ def _build_unique_prose(item, all_items, seed: int):
     neighbors = neighbors[:7]
 
     related_html_items = "".join(
-        f'<a href="/blog/{nb["slug"]}.html" class="block p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-500 hover:bg-sky-50 transition">'
+        f'<a href="/blog/{nb["slug"]}.html" class="block p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-500 hover:bg-sky-50 transition no-underline">'
         f'<span class="block text-sm font-extrabold text-slate-950">{nb["h1"]}</span>'
         f'<span class="text-xs font-bold text-sky-700">تغطية {nb["zone"]} ({nb["eta"]}) ←</span></a>'
         for nb in neighbors
@@ -382,15 +388,15 @@ def _build_unique_prose(item, all_items, seed: int):
 
     diag_choice = seed % 3
     diag_html = (
-        get_dispatch_timeline_diagram_svg() if diag_choice == 0 else (
-            get_hydraulic_safety_diagram_svg() if diag_choice == 1 else get_network_hub_diagram_svg()
+        get_rescue_flow_cards() if diag_choice == 0 else (
+            get_hydraulic_infographic_card() if diag_choice == 1 else get_radar_network_infographic_card()
         )
     )
     diag_caption = (
-        f"مخطط تسلسل مراحل إنقاذ السعيد لنطاق {zone} حتى الوصول الآمن:"
+        f"مراحل وبروتوكول إنقاذ سيارات {zone} مع فريق ونش السعيد في 4 خطوات:"
         if diag_choice == 0 else (
-            f"مقارنة هندسية لرفع سيارات {zone} عبر سطحة 11° مقابل السحب التقليدي:"
-            if diag_choice == 1 else f"توزيع نقاط ارتكاز السعيد المرتبطة بنطاق {zone}:"
+            f"مقارنة هندسية بالأشعة السينية لرفع سيارات {zone} عبر سطحة 11° مقابل السحب التقليدي:"
+            if diag_choice == 1 else f"توزيع نقاط ارتكاز ومؤشر سرعة استجابة السعيد لنطاق {zone}:"
         )
     )
 
@@ -399,13 +405,13 @@ def _build_unique_prose(item, all_items, seed: int):
       {note_para}
       {cat_context_html}
 
-      <div class="my-6 bg-navy-900 text-white rounded-2xl p-6 border border-sky-400/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="my-6 bg-gradient-to-br from-sky-50 to-white text-slate-900 rounded-2xl p-6 border border-sky-200 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
         <div>
-          <span class="text-xs font-extrabold text-amber-400 block mb-1">{cta_lbl}</span>
-          <p class="text-base font-black text-white m-0">{cta_sub}</p>
+          <span class="text-xs font-extrabold text-sky-800 block mb-1">{cta_lbl}</span>
+          <p class="text-base font-black text-slate-950 m-0">{cta_sub}</p>
         </div>
         <div class="flex flex-wrap gap-2.5 shrink-0">
-          <a href="tel:{PHONE}" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-sm no-underline">{SVG_PHONE} <span class="inline" dir="ltr">{PHONE}</span></a>
+          <a href="tel:{PHONE}" class="btn-shimmer inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-sm no-underline">{SVG_PHONE} <span class="inline" dir="ltr">{PHONE}</span></a>
           <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-700 text-white font-black text-sm no-underline">{SVG_WA} <span>{cta_wa}</span></a>
         </div>
       </div>
@@ -413,7 +419,7 @@ def _build_unique_prose(item, all_items, seed: int):
       {middle_flow}
 
       <div class="my-7">
-        <p class="text-sm font-black text-slate-800 mb-3">{diag_caption}</p>
+        <p class="text-sm font-black text-sky-900 mb-3">{diag_caption}</p>
         {diag_html}
       </div>
 
@@ -432,28 +438,28 @@ def _build_unique_prose(item, all_items, seed: int):
 
       {"".join([
         f'<div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap gap-2 text-xs font-bold">'
-        f'<a href="/" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">الصفحة الرئيسية</a>'
-        f'<a href="/services.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">الخدمات</a>'
-        f'<a href="/coverage.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">التغطية</a>'
-        f'<a href="/pricing.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">الأسعار</a>'
-        f'<a href="/blog/" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">الأدلة</a>'
-        f'<a href="/videos/winch-elsaeed-highway-rescue.html" class="px-3.5 py-2 rounded-lg bg-sky-100 text-sky-900 no-underline">التوثيق المرئي</a>'
+        f'<a href="/" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">الصفحة الرئيسية</a>'
+        f'<a href="/services.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">الخدمات</a>'
+        f'<a href="/coverage.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">التغطية</a>'
+        f'<a href="/pricing.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">الأسعار</a>'
+        f'<a href="/blog/" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">الأدلة</a>'
+        f'<a href="/videos/winch-elsaeed-highway-rescue.html" class="px-3.5 py-2 rounded-lg bg-sky-700 text-white no-underline">التوثيق المرئي</a>'
         f'</div>',
         f'<div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap gap-2 text-xs font-bold">'
-        f'<a href="/" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">الرئيسية</a>'
-        f'<a href="/services.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">أنواع الأوناش</a>'
-        f'<a href="/coverage.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">مناطقنا</a>'
-        f'<a href="/pricing.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">حاسبة التكلفة</a>'
-        f'<a href="/blog/" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">مكتبة المقالات</a>'
-        f'<a href="/contact.html" class="px-3.5 py-2 rounded-lg bg-sky-100 text-sky-900 no-underline">تواصل معنا</a>'
+        f'<a href="/" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">الرئيسية</a>'
+        f'<a href="/services.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">أنواع الأوناش</a>'
+        f'<a href="/coverage.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">مناطقنا</a>'
+        f'<a href="/pricing.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">حاسبة التكلفة</a>'
+        f'<a href="/blog/" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">مكتبة المقالات</a>'
+        f'<a href="/contact.html" class="px-3.5 py-2 rounded-lg bg-sky-700 text-white no-underline">تواصل معنا</a>'
         f'</div>',
         f'<div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap gap-2 text-xs font-bold">'
-        f'<a href="/" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">السعيد للإنقاذ</a>'
-        f'<a href="/services.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">سطحة هيدروليك</a>'
-        f'<a href="/coverage.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">خريطة القاهرة</a>'
-        f'<a href="/pricing.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">تعريفة النقل</a>'
-        f'<a href="/about.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 no-underline">عن الشركة</a>'
-        f'<a href="/videos/winch-elsaeed-ai-promo.html" class="px-3.5 py-2 rounded-lg bg-sky-100 text-sky-900 no-underline">شاهد الأسطول</a>'
+        f'<a href="/" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">السعيد للإنقاذ</a>'
+        f'<a href="/services.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">سطحة هيدروليك</a>'
+        f'<a href="/coverage.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">خريطة القاهرة</a>'
+        f'<a href="/pricing.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">تعريفة النقل</a>'
+        f'<a href="/about.html" class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-900 hover:bg-sky-100 no-underline">عن الشركة</a>'
+        f'<a href="/videos/winch-elsaeed-ai-promo.html" class="px-3.5 py-2 rounded-lg bg-sky-700 text-white no-underline">شاهد الأسطول</a>'
         f'</div>',
       ][(seed // 11) % 3])}
     """
@@ -506,15 +512,15 @@ def build_articles_and_blog_index():
 
   <main id="main-content" class="max-w-5xl mx-auto px-4 py-8 sm:py-10">
     <article class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-      <div class="bg-navy-950 text-white p-6 sm:p-10 border-b border-sky-500/25">
+      <div class="bg-gradient-to-br from-sky-50 via-white to-cyan-50 text-slate-900 p-6 sm:p-10 border-b border-slate-200">
         <div class="flex flex-wrap items-center gap-2 mb-3">
-          <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 text-xs font-extrabold">{item['cat']}</span>
+          <span class="px-3 py-1 rounded-full bg-white border border-sky-200 text-sky-800 text-xs font-extrabold">{item['cat']}</span>
           <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black">زمن الوصول: {item['eta']}</span>
         </div>
-        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-4">{item['h1']}</h1>
-        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">{desc}</p>
+        <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 mb-4">{item['h1']}</h1>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">{desc}</p>
         <div class="flex flex-wrap gap-3">
-          <a href="tel:{PHONE}" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm shadow">
+          <a href="tel:{PHONE}" class="btn-shimmer inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm shadow">
             {SVG_PHONE}
             <span>اطلب الونش: <span dir="ltr">{PHONE}</span></span>
           </a>
@@ -525,7 +531,7 @@ def build_articles_and_blog_index():
         </div>
       </div>
 
-      <div class="aspect-[4/3] max-h-[420px] w-full bg-slate-900 overflow-hidden">
+      <div class="aspect-[4/3] max-h-[420px] w-full bg-slate-100 overflow-hidden">
         <img src="{thumb_rel}" alt="{item['alt']}" width="560" height="420" fetchpriority="high" decoding="sync" class="w-full h-full object-cover">
       </div>
 
@@ -540,7 +546,7 @@ def build_articles_and_blog_index():
         with open(os.path.join(BLOG_DIR, f"{slug}.html"), "w", encoding="utf-8") as f:
             f.write(full_html)
 
-    # Build Rich Category-Grouped Blog Hub: /blog/index.html
+    # Build Rich Category-Grouped Blog Hub: /blog/index.html (Daylight Pearl)
     by_cat = {}
     for item in items:
         by_cat.setdefault(item["cat"], []).append(item)
@@ -550,24 +556,24 @@ def build_articles_and_blog_index():
     for c_idx, (cat_name, cat_items) in enumerate(by_cat.items(), 1):
         anchor_id = f"cat-{c_idx}"
         cat_pills.append(
-            f'<a href="#{anchor_id}" class="px-3.5 py-2 rounded-xl bg-navy-800 border border-sky-400/25 hover:border-amber-400 text-slate-100 text-xs sm:text-sm font-bold">{cat_name} ({len(cat_items)})</a>'
+            f'<a href="#{anchor_id}" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-sky-500 text-slate-900 text-xs sm:text-sm font-bold shadow-sm transition">{cat_name} ({len(cat_items)})</a>'
         )
         cards = []
         for it in cat_items:
             cards.append(
-                f'<a href="/blog/{it["slug"]}.html" data-blog-card data-search-text="{it["h1"]} {it["zone"]} {it["cat"]}" class="kinetic-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between group">'
-                f'<div><div class="relative aspect-[16/10] bg-slate-900 overflow-hidden">'
-                f'<img src="/assets/images/cards/{it["img"]}" alt="{it["alt"]}" width="420" height="262" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition">'
+                f'<a href="/blog/{it["slug"]}.html" data-blog-card data-search-text="{it["h1"]} {it["zone"]} {it["cat"]}" class="glass-pearl rounded-2xl overflow-hidden flex flex-col justify-between group">'
+                f'<div><div class="relative aspect-[16/10] bg-slate-100 overflow-hidden">'
+                f'<img src="/assets/images/cards/{it["img"]}" alt="{it["alt"]}" width="420" height="262" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">'
                 f'<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[11px] font-black">{it["eta"]}</span></div>'
-                f'<div class="p-4"><h3 class="text-sm sm:text-base font-extrabold text-slate-950 group-hover:text-sky-700 mb-1">{it["h1"]}</h3>'
+                f'<div class="p-4"><h3 class="text-sm sm:text-base font-extrabold text-slate-950 group-hover:text-sky-700 transition mb-1">{it["h1"]}</h3>'
                 f'<p class="text-xs text-slate-600 font-bold">{it["zone"]}</p></div></div>'
-                f'<div class="px-4 pb-3.5 text-xs font-extrabold text-sky-700">قراءة الدليل الكامل ←</div></a>'
+                f'<div class="px-4 pb-3.5 pt-2 border-t border-slate-100 text-xs font-extrabold text-sky-700 group-hover:text-sky-900 transition">قراءة الدليل الكامل ←</div></a>'
             )
         sections_html.append(
             f'<section id="{anchor_id}" data-blog-section class="mb-12">'
-            f'<div class="flex items-center justify-between border-b border-slate-300 pb-3 mb-6">'
+            f'<div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-6">'
             f'<h2 class="text-xl sm:text-2xl font-black text-slate-950">{cat_name}</h2>'
-            f'<span data-section-count class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold">{len(cat_items)} مقال</span></div>'
+            f'<span data-section-count class="px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-extrabold">{len(cat_items)} مقال</span></div>'
             f'<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">{"".join(cards)}</div>'
             f'</section>'
         )
@@ -591,16 +597,16 @@ def build_articles_and_blog_index():
 {hub_breadcrumbs}
 
   <main id="main-content" class="max-w-7xl mx-auto px-4 py-8 sm:py-10">
-    <div class="bg-navy-950 text-white rounded-3xl p-6 sm:p-10 mb-10 border border-sky-500/25 shadow-xl">
+    <div class="glass-pearl bg-gradient-to-br from-sky-50 to-white text-slate-900 rounded-3xl p-6 sm:p-10 mb-10 border border-sky-200">
       <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black mb-3">موسوعة التغطية والإنقاذ السريع</span>
-      <h1 class="text-2xl sm:text-4xl font-black text-white mb-3">أدلة ونش إنقاذ السعيد في مصر ({len(items)} منطقة ودليل متخصص)</h1>
-      <p class="text-sm sm:text-base text-slate-300 max-w-3xl mb-5">
-        اختر منطقتك، الطريق السريع، أو طراز سيارتك لمعرفة نقاط تمركز أوناش السعيد القريبة، زمن الوصول، وإرشادات الرفع الهيدروليكي، أو اطلب النجدة فوراً على <a href="tel:{PHONE}" class="text-amber-400 font-black underline" dir="ltr">{PHONE}</a>.
+      <h1 class="text-2xl sm:text-4xl font-black text-slate-950 mb-3">أدلة ونش إنقاذ السعيد في مصر ({len(items)} منطقة ودليل متخصص)</h1>
+      <p class="text-sm sm:text-base text-slate-700 max-w-3xl mb-5">
+        اختر منطقتك، الطريق السريع، أو طراز سيارتك لمعرفة نقاط تمركز أوناش السعيد القريبة، زمن الوصول، وإرشادات الرفع الهيدروليكي، أو اطلب النجدة فوراً على <a href="tel:{PHONE}" class="text-sky-800 font-black underline" dir="ltr">{PHONE}</a>.
       </p>
       <div class="flex flex-col sm:flex-row gap-3 mb-5 max-w-2xl">
         <label for="blog-search-input" class="sr-only">ابحث عن منطقتك أو نوع سيارتك</label>
-        <input id="blog-search-input" type="search" placeholder="ابحث باسم منطقتك أو سيارتك (مثال: التجمع، مرسيدس، الدائري، أكتوبر...)" class="flex-1 px-4 py-3 rounded-xl bg-navy-900 border border-sky-400/40 text-white text-sm font-bold focus:outline-none focus:border-amber-400">
-        <span id="blog-search-count" class="px-4 py-3 rounded-xl bg-navy-800 border border-slate-700 text-amber-400 text-sm font-black shrink-0 text-center">{len(items)} دليل متاح</span>
+        <input id="blog-search-input" type="search" placeholder="ابحث باسم منطقتك أو سيارتك (مثال: التجمع، مرسيدس، الدائري، أكتوبر...)" class="flex-1 px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm font-bold focus:outline-none focus:border-sky-600 shadow-sm">
+        <span id="blog-search-count" class="px-4 py-3 rounded-xl bg-sky-700 text-white text-sm font-black shrink-0 text-center">{len(items)} دليل متاح</span>
       </div>
       <div class="flex flex-wrap gap-2">
         {"".join(cat_pills)}
@@ -609,11 +615,11 @@ def build_articles_and_blog_index():
 
     {"".join(sections_html)}
 
-    <section class="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 text-center mt-8 border border-sky-400/30">
+    <section class="glass-pearl bg-gradient-to-br from-sky-50 to-white text-slate-950 rounded-3xl p-6 sm:p-8 text-center mt-8 border border-sky-200">
       <h2 class="text-xl sm:text-2xl font-black mb-2">هل تحتاج ونش إنقاذ فوري في أي من هذه المناطق؟</h2>
-      <p class="text-sm text-slate-300 mb-5">اتصل بغرفة طوارئ {BRAND_NAME} لتحريك أقرب سطحة إليك خلال 15 دقيقة.</p>
+      <p class="text-sm text-slate-700 mb-5">اتصل بغرفة طوارئ {BRAND_NAME} لتحريك أقرب سطحة إليك خلال 15 دقيقة.</p>
       <div class="flex flex-wrap justify-center gap-3">
-        <a href="tel:{PHONE}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-black text-sm">{SVG_PHONE} اتصل الآن: <span dir="ltr">{PHONE}</span></a>
+        <a href="tel:{PHONE}" class="btn-shimmer inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-black text-sm">{SVG_PHONE} اتصل الآن: <span dir="ltr">{PHONE}</span></a>
         <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-700 text-white font-black text-sm">{SVG_WA} لوكيشن واتساب</a>
       </div>
     </section>

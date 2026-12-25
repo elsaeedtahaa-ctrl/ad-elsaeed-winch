@@ -132,15 +132,15 @@ def build_video_pages():
         footer = get_footer(is_subfolder=True)
 
         sec_html = "\n".join(
-            f'<h2 class="text-xl font-black text-slate-950 mt-6 mb-2">{sh}</h2><p class="text-sm sm:text-base text-slate-700 leading-relaxed">{sp}</p>'
+            f'<h2 class="text-xl font-black text-slate-950 mt-6 mb-2 border-r-4 border-sky-600 pr-3">{sh}</h2><p class="text-sm sm:text-base text-slate-700 leading-relaxed">{sp}</p>'
             for sh, sp in v["sections"]
         )
         lnk_html = "\n".join(
-            f'<a href="{lh}" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-sky-100 text-sky-900 font-bold text-sm">{lt}</a>'
+            f'<a href="{lh}" class="px-4 py-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-500 text-sky-800 font-bold text-sm transition">{lt}</a>'
             for lh, lt in v["links"]
         )
         other_vids = "\n".join(
-            f'<a href="/videos/{ov["filename"]}" class="block p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 text-sm font-extrabold text-slate-900">{ov["h1"]} ←</a>'
+            f'<a href="/videos/{ov["filename"]}" class="block p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-500 text-sm font-extrabold text-slate-900 transition">{ov["h1"]} ←</a>'
             for ov in VIDEOS_DATA if ov["filename"] != v["filename"]
         )
 
@@ -152,18 +152,18 @@ def build_video_pages():
 {breadcrumbs}
 
   <main id="main-content" class="max-w-5xl mx-auto px-4 py-10">
-    <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-      <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold mb-3">توثيق فيديو ميداني حقيقي</span>
+    <article class="glass-pearl rounded-2xl p-6 sm:p-8">
+      <span class="inline-block px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-extrabold mb-3">توثيق فيديو ميداني حقيقي</span>
       <h1 class="text-2xl sm:text-3xl font-black text-slate-950 mb-4">{v['h1']}</h1>
       <p class="text-sm sm:text-base text-slate-700 mb-4">{v['description']}</p>
       <div class="flex flex-wrap gap-2.5 mb-6">
-        <a href="tel:{PHONE}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs sm:text-sm">{SVG_PHONE} اتصل: <span dir="ltr">{PHONE}</span></a>
-        <a href="/services.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm">مواصفات السطحات</a>
-        <a href="/coverage.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm">خريطة التغطية</a>
-        <a href="/pricing.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm">الأسعار الشفافة</a>
+        <a href="tel:{PHONE}" class="btn-shimmer inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs sm:text-sm">{SVG_PHONE} اتصل: <span dir="ltr">{PHONE}</span></a>
+        <a href="/services.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 hover:border-sky-500 font-bold text-xs sm:text-sm transition">مواصفات السطحات</a>
+        <a href="/coverage.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 hover:border-sky-500 font-bold text-xs sm:text-sm transition">خريطة التغطية</a>
+        <a href="/pricing.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 hover:border-sky-500 font-bold text-xs sm:text-sm transition">الأسعار الشفافة</a>
       </div>
 
-      <div class="rounded-2xl overflow-hidden bg-navy-950 border border-slate-800 mb-6">
+      <div class="rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 mb-6 shadow-md">
         <video controls preload="none" poster="/assets/images/{v['poster_file']}" class="w-full max-h-[500px] mx-auto">
           <source src="/assets/videos/{v['video_file'].replace(' ', '%20')}" type="video/mp4">
           متصفحك لا يدعم تشغيل الفيديو مباشرة.
@@ -183,11 +183,11 @@ def build_video_pages():
         </div>
       </div>
 
-      <div class="bg-navy-900 text-white rounded-2xl p-6 text-center mt-4">
+      <div class="bg-sky-50 border border-sky-200 text-slate-950 rounded-2xl p-6 text-center mt-4">
         <h2 class="text-xl font-black mb-2">اطلب أقرب ونش من أسطول السعيد الآن</h2>
-        <p class="text-sm text-slate-300 mb-4">متاحون 24 ساعة في القاهرة والجيزة والطرق السريعة.</p>
+        <p class="text-sm text-slate-700 mb-4">متاحون 24 ساعة في القاهرة والجيزة والطرق السريعة.</p>
         <div class="flex flex-wrap justify-center gap-3">
-          <a href="tel:{PHONE}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-black text-sm">{SVG_PHONE} <span dir="ltr">{PHONE}</span></a>
+          <a href="tel:{PHONE}" class="btn-shimmer inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-black text-sm">{SVG_PHONE} <span dir="ltr">{PHONE}</span></a>
           <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-700 text-white font-black text-sm">{SVG_WA} واتساب مباشر</a>
         </div>
       </div>

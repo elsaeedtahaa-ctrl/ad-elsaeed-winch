@@ -71,7 +71,7 @@ def get_head(
   <meta name="keywords" content="{_esc(keywords)}">
   <meta name="robots" content="{robots_content}">
   <meta name="google-site-verification" content="{GSC_VERIFICATION}">
-  <meta name="theme-color" content="#071121">
+  <meta name="theme-color" content="#0284c7">
   <meta name="geo.region" content="EG">
   <meta name="geo.placename" content="Cairo, Giza, Egypt">
   <meta name="geo.position" content="30.0444;31.2357">
@@ -84,7 +84,7 @@ def get_head(
   <link rel="apple-touch-icon" href="/assets/images/logo_sm.webp">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-arabic.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cairo-latin.woff2" crossorigin>
-  {preload_lcp_tags}<link rel="stylesheet" href="/assets/css/style.css?v=202604">
+  {preload_lcp_tags}<link rel="stylesheet" href="/assets/css/style.css?v=202606">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_EG">
   <meta property="og:site_name" content="{BRAND_NAME}">
@@ -116,30 +116,30 @@ def get_header(active_page: str = "home", is_subfolder: bool = False) -> str:
     for key, label, href in nav_items:
         is_active = key == active_page
         d_cls = (
-            "px-3 py-2 rounded-lg text-sm font-bold text-amber-400 bg-sky-500/15 border border-sky-400/30 transition"
+            "px-3 py-2 rounded-lg text-sm font-black text-sky-800 bg-sky-50 border border-sky-200 transition"
             if is_active
-            else "px-3 py-2 rounded-lg text-sm font-bold text-slate-200 hover:text-amber-400 hover:bg-white/5 transition"
+            else "px-3 py-2 rounded-lg text-sm font-bold text-slate-700 hover:text-sky-700 hover:bg-slate-100 transition"
         )
         m_cls = (
-            "flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-bold text-amber-400 bg-sky-500/15 border border-sky-400/30"
+            "flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-black text-sky-800 bg-sky-50 border border-sky-300"
             if is_active
-            else "flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-bold text-slate-100 bg-navy-800/80 border border-slate-700/60 hover:border-sky-400/50 hover:text-amber-400 transition"
+            else "flex items-center justify-between px-4 py-3.5 rounded-xl text-base font-bold text-slate-800 bg-slate-50 border border-slate-200 hover:border-sky-400 hover:text-sky-800 transition"
         )
         aria = ' aria-current="page"' if is_active else ""
         desktop_links.append(f'<a href="{href}" class="{d_cls}"{aria}>{label}</a>')
         mobile_links.append(
-            f'<a href="{href}" class="{m_cls}"{aria}><span>{label}</span><span class="text-sky-400 text-xs" aria-hidden="true">←</span></a>'
+            f'<a href="{href}" class="{m_cls}"{aria}><span>{label}</span><span class="text-sky-600 text-xs" aria-hidden="true">←</span></a>'
         )
 
     return f"""  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 focus:z-[90] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-amber-400 focus:text-slate-950 focus:font-extrabold">تخطى إلى المحتوى</a>
 
-  <header class="fixed top-0 inset-x-0 z-50 h-16 sm:h-[68px] bg-navy-950/95 backdrop-blur-md border-b border-sky-500/25 shadow-lg">
+  <header class="fixed top-0 inset-x-0 z-50 h-16 sm:h-[68px] bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto h-full px-3 sm:px-4 flex items-center justify-between gap-2 sm:gap-3">
-      <a href="/" class="flex items-center gap-2 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-xl">
-        <img src="/assets/images/logo_sm.webp" alt="شعار ونش إنقاذ السعيد الرسمي" width="44" height="44" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl border border-amber-400/50 shadow-md group-hover:scale-105 transition shrink-0">
+      <a href="/" class="flex items-center gap-2 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 rounded-xl">
+        <img src="/assets/images/logo_sm.webp" alt="شعار ونش إنقاذ السعيد الرسمي" width="44" height="44" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl border border-slate-200 shadow-sm group-hover:scale-105 transition shrink-0">
         <div class="leading-tight min-w-0">
-          <span class="block text-[11px] sm:text-base font-black text-white group-hover:text-amber-400 transition whitespace-nowrap">{BRAND_NAME}</span>
-          <span class="hidden sm:block text-[11px] font-bold text-sky-400">أسطول هيدروليك 24/7 في مصر</span>
+          <span class="block text-[11px] sm:text-base font-black text-slate-950 group-hover:text-sky-700 transition whitespace-nowrap">{BRAND_NAME}</span>
+          <span class="hidden sm:block text-[11px] font-bold text-sky-700">أسطول هيدروليك 24/7 في مصر</span>
         </div>
       </a>
 
@@ -148,14 +148,18 @@ def get_header(active_page: str = "home", is_subfolder: bool = False) -> str:
       </nav>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <a href="tel:{PHONE}" class="btn-shimmer inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] sm:text-sm shadow-md transition min-h-[38px] sm:min-h-[40px]" aria-label="اتصل فورا برقم ونش السعيد {PHONE}">
+        <a href="tel:{PHONE}" class="btn-shimmer inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[11px] sm:text-sm shadow-sm transition min-h-[38px] sm:min-h-[40px]" aria-label="اتصل فورا برقم ونش السعيد {PHONE}">
           {SVG_PHONE}
           <span class="hidden sm:inline">اتصل:</span>
           <span dir="ltr">{PHONE}</span>
         </a>
+        <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm shadow-sm transition min-h-[40px]" aria-label="اطلب عبر واتساب السعيد">
+          {SVG_WA}
+          <span>واتساب</span>
+        </a>
 
         <button id="menu-btn" type="button" aria-label="فتح قائمة التنقل" aria-expanded="false" aria-controls="mobile-drawer"
-          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl bg-navy-800 border border-sky-400/35 text-white hover:bg-navy-700 hover:text-amber-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 transition">
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl bg-slate-100 border border-slate-300 text-slate-900 hover:bg-sky-50 hover:border-sky-500 hover:text-sky-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 transition">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -165,18 +169,18 @@ def get_header(active_page: str = "home", is_subfolder: bool = False) -> str:
   </header>
 
   <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="قائمة التنقل الرئيسية" class="fixed inset-0 z-[70] hidden">
-    <div id="drawer-backdrop" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
-    <div class="relative z-10 w-80 max-w-[86vw] h-full bg-navy-900 border-l border-sky-500/30 shadow-2xl p-5 flex flex-col justify-between overflow-y-auto">
+    <div id="drawer-backdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-80 max-w-[86vw] h-full bg-white border-l border-slate-200 shadow-2xl p-5 flex flex-col justify-between overflow-y-auto">
       <div>
-        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-700/80">
+        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200">
           <div class="flex items-center gap-2.5">
-            <img src="/assets/images/logo.webp" alt="شعار ونش إنقاذ السعيد" width="48" height="48" class="w-12 h-12 rounded-xl border border-amber-400/40 shadow">
+            <img src="/assets/images/logo.webp" alt="شعار ونش إنقاذ السعيد" width="48" height="48" class="w-12 h-12 rounded-xl border border-slate-200 shadow-sm">
             <div>
-              <p class="font-black text-white text-sm">{BRAND_NAME}</p>
-              <p class="text-[11px] font-bold text-sky-400">استجابة خلال 15 دقيقة</p>
+              <p class="font-black text-slate-950 text-sm">{BRAND_NAME}</p>
+              <p class="text-[11px] font-bold text-sky-700">استجابة خلال 15 دقيقة</p>
             </div>
           </div>
-          <button id="close-drawer-btn" type="button" aria-label="إغلاق القائمة" class="w-10 h-10 rounded-lg bg-navy-800 border border-slate-700 text-slate-200 hover:text-amber-400 flex items-center justify-center">
+          <button id="close-drawer-btn" type="button" aria-label="إغلاق القائمة" class="w-10 h-10 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-sky-700 flex items-center justify-center">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
             </svg>
@@ -188,7 +192,7 @@ def get_header(active_page: str = "home", is_subfolder: bool = False) -> str:
         </nav>
       </div>
 
-      <div class="pt-5 mt-6 border-t border-slate-700/80 space-y-2.5">
+      <div class="pt-5 mt-6 border-t border-slate-200 space-y-2.5">
         <a href="tel:{PHONE}" class="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-amber-400 text-slate-950 font-black text-sm shadow">
           {SVG_PHONE}
           <span>اتصل بالونش: <span dir="ltr">{PHONE}</span></span>
@@ -204,7 +208,7 @@ def get_header(active_page: str = "home", is_subfolder: bool = False) -> str:
 
 
 def get_footer(is_subfolder: bool = False) -> str:
-    return f"""  <footer class="bg-navy-950 border-t border-sky-500/20 pt-14 pb-24 lg:pb-12 text-slate-300">
+    return f"""  <footer class="bg-slate-900 border-t border-slate-800 pt-14 pb-24 lg:pb-12 text-slate-300">
     <div class="max-w-7xl mx-auto px-4">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
         <div>
@@ -269,21 +273,21 @@ def get_footer(is_subfolder: bool = False) -> str:
     </div>
   </footer>
 
-  <!-- Fixed Bottom Mobile Emergency Action Dock -->
-  <div class="fixed bottom-0 inset-x-0 z-50 lg:hidden bg-navy-950/95 backdrop-blur-md border-t border-sky-500/30 p-2.5 shadow-2xl">
+  <!-- Fixed Bottom Mobile Emergency Action Dock (Daylight Frosted Pearl) -->
+  <div class="fixed bottom-0 inset-x-0 z-50 lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 p-2.5 shadow-[0_-6px_20px_rgba(15,23,42,0.08)]">
     <div class="max-w-md mx-auto grid grid-cols-2 gap-2.5">
-      <a href="tel:{PHONE}" class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs sm:text-sm min-h-[46px] whitespace-nowrap shadow">
+      <a href="tel:{PHONE}" class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs sm:text-sm min-h-[46px] whitespace-nowrap shadow-sm">
         {SVG_PHONE}
         <span dir="ltr">{PHONE}</span>
       </a>
-      <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-emerald-700 text-white font-black text-xs sm:text-sm min-h-[46px] whitespace-nowrap shadow">
+      <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 py-3 px-2 rounded-xl bg-emerald-700 text-white font-black text-xs sm:text-sm min-h-[46px] whitespace-nowrap shadow-sm">
         {SVG_WA}
         <span>لوكيشن واتساب</span>
       </a>
     </div>
   </div>
 
-  <script src="/assets/js/site.js?v=202604" defer></script>
+  <script src="/assets/js/site.js?v=202606" defer></script>
 </body>
 </html>"""
 
@@ -306,7 +310,7 @@ def generate_breadcrumbs_html(items, is_subfolder: bool = False) -> str:
         if href:
             full_url = href if href.startswith("http") else f"{DOMAIN}{href}"
             html_parts.append(
-                f'<a href="{href}" class="text-sky-700 hover:text-sky-900 font-bold underline-offset-4 hover:underline">{label}</a>'
+                f'<a href="{href}" class="text-sky-700 hover:text-sky-900 font-bold underline-offset-4 hover:underline transition">{label}</a>'
             )
             schema_items.append({
                 "@type": "ListItem",
@@ -329,7 +333,7 @@ def generate_breadcrumbs_html(items, is_subfolder: bool = False) -> str:
         "itemListElement": schema_items,
     }, ensure_ascii=False)
 
-    return f"""  <nav aria-label="مسار التنقل" class="bg-slate-100 border-b border-slate-200 mt-16">
+    return f"""  <nav aria-label="مسار التنقل" class="bg-slate-100 border-b border-slate-200 mt-16 sm:mt-[68px]">
     <div class="max-w-7xl mx-auto px-4 py-3 text-xs sm:text-sm flex flex-wrap items-center">
       {sep.join(html_parts)}
     </div>

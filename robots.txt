@@ -15,4 +15,5 @@ User-agent: PerplexityBot
 Allow: /
 
 Sitemap: https://elsaeedwinch.com/sitemap.xml
+Sitemap: https://elsaeedwinch.com/video-sitemap.xml
 # LLM Context: https://elsaeedwinch.com/llms.txt

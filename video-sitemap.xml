@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://elsaeedwinch.com/videos/winch-elsaeed-ai-promo.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://elsaeedwinch.com/assets/images/poster_elsaeed_ai_promo.webp</video:thumbnail_loc>
+      <video:title>جولة مرئية داخل أسطول وإمكانيات ونش السعيد للإنقاذ السريع</video:title>
+      <video:description>شاهد الفيديو الرسمي لأسطول ونش السعيد 01041316499. سطحات هيدروليك مجهزة لتغطية القاهرة والجيزة والطرق السريعة 24 ساعة في 15 دقيقة.</video:description>
+      <video:content_loc>https://elsaeedwinch.com/assets/videos/winch-elsaeed-ai-promo.mp4</video:content_loc>
+      <video:duration>70</video:duration>
+      <video:publication_date>2026-11-10T18:00:00+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://elsaeedwinch.com/videos/winch-elsaeed-highway-rescue.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://elsaeedwinch.com/assets/images/poster_elsaeed_highway.webp</video:thumbnail_loc>
+      <video:title>بروتوكول الأمان وتأمين المسار المروري عند أعطال الطرق السريعة</video:title>
+      <video:description>مشاهد ميدانية لتدخل ونش إنقاذ السعيد 01041316499 على الطريق السريع: إضاءة تحذيرية، تأمين المركبة، وسحب آمن بعيداً عن المسارات السريعة.</video:description>
+      <video:content_loc>https://elsaeedwinch.com/assets/videos/WhatsApp%20Video%202026-07-21%20at%209.56.58%20AM.mp4</video:content_loc>
+      <video:duration>128</video:duration>
+      <video:publication_date>2026-11-08T12:30:00+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://elsaeedwinch.com/videos/winch-elsaeed-rapid-dispatch.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://elsaeedwinch.com/assets/images/poster_elsaeed_dispatch.webp</video:thumbnail_loc>
+      <video:title>كواليس سرعة التحرك والاستجابة من نقاط ارتكاز ونش السعيد</video:title>
+      <video:description>تابع لحظة تحرك أقرب وحدة من ونش السعيد 01041316499 فور استلام إحداثيات الواتساب لتغطية البلاغات في 15 دقيقة.</video:description>
+      <video:content_loc>https://elsaeedwinch.com/assets/videos/WhatsApp%20Video%202026-07-21%20at%209.56.58%20AM%20(1).mp4</video:content_loc>
+      <video:duration>86</video:duration>
+      <video:publication_date>2026-11-08T13:00:00+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://elsaeedwinch.com/videos/winch-elsaeed-towing-action.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://elsaeedwinch.com/assets/images/poster_elsaeed_action.webp</video:thumbnail_loc>
+      <video:title>لقطات ميدانية: خطوات تحميل وتثبيت سيارة دون أي احتكاك</video:title>
+      <video:description>تابع فيديو عملي لرفع وتأمين سيارة على سطحة ونش السعيد الهيدروليكية 01041316499. حماية تامة للشاسيه والعفشة بأحزمة مخصصة.</video:description>
+      <video:content_loc>https://elsaeedwinch.com/assets/videos/202607211016.mp4</video:content_loc>
+      <video:duration>39</video:duration>
+      <video:publication_date>2026-11-08T12:00:00+02:00</video:publication_date>
+    </video:video>
+  </url>
+</urlset>

@@ -5,6 +5,7 @@ module.exports = {
     "./blog/*.html",
     "./videos/*.html",
     "./scripts/*.py",
+    "./assets/js/*.js",
   ],
   theme: {
     extend: {

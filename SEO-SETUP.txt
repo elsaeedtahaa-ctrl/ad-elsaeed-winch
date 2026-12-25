@@ -1,29 +1,15 @@
-SEO / INDEXING SETUP — FINAL V3
+SEO / INDEXING SETUP — V4 DAYLIGHT PEARL
 Domain: https://elsaeedwinch.com
 
-Public pages in sitemap:
-- https://elsaeedwinch.com/
-- https://elsaeedwinch.com/about.html
-- https://elsaeedwinch.com/services.html
-- https://elsaeedwinch.com/contact.html
+Sitemaps (submit BOTH in Google Search Console):
+- https://elsaeedwinch.com/sitemap.xml (282 indexable URLs: core pages, /blog/, 269 guides, 4 video watch pages)
+- https://elsaeedwinch.com/video-sitemap.xml (4 VideoObject watch pages)
 
-Excluded from indexing:
-- privacy-policy.html
-- thank-you.html
+Excluded cleanly via noindex + robots.txt Disallow:
+- https://elsaeedwinch.com/thank-you.html
 
-Technical setup:
-- Canonical URLs use the apex HTTPS domain.
-- robots.txt allows crawling and points to the sitemap.
-- sitemap.xml includes only public pages.
-- Open Graph / Twitter metadata added.
-- WebSite + AutomotiveBusiness structured data added to the homepage.
-- BreadcrumbList structured data added to inner public pages.
-- Image alt text, lazy loading, and safe external-link attributes reviewed.
-- No Google Ads/Analytics placeholder ID is activated.
-
-After deployment:
-1. Verify https://elsaeedwinch.com/ works.
-2. Verify https://elsaeedwinch.com/robots.txt and https://elsaeedwinch.com/sitemap.xml.
-3. In Google Search Console, keep https://elsaeedwinch.com/sitemap.xml submitted.
-4. Inspect https://elsaeedwinch.com/ and request indexing after the new deployment is live.
-5. Inspect the public inner pages individually if needed; do not submit individual HTML URLs as sitemaps.
+Verification:
+- Google HTML file: google030edcd31c1fc51e.html
+- Google Meta Tag: google030edcd31c1fc51e
+- IndexNow Key File: elsaeed2026winch77a4f1b9c8e3d201.txt
+- AI Crawlers Context: llms.txt & llms-full.txt

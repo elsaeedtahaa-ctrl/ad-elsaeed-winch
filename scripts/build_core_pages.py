@@ -9,18 +9,18 @@ from build_elsaeed_helpers import (
     generate_breadcrumbs_html, generate_local_business_schema, generate_faq_schema
 )
 from diagram_assets import (
-    get_hydraulic_safety_diagram_svg,
-    get_network_hub_diagram_svg,
-    get_dispatch_timeline_diagram_svg
+    get_hydraulic_infographic_card,
+    get_radar_network_infographic_card,
+    get_rescue_flow_cards
 )
 
 
 def _cta_banner(heading: str, sub: str) -> str:
-    return f"""    <section class="bg-navy-900 border border-sky-400/30 rounded-2xl p-6 sm:p-8 text-center mt-10">
-      <h2 class="text-xl sm:text-2xl font-black text-white mb-2">{heading}</h2>
-      <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-6">{sub}</p>
+    return f"""    <section class="glass-pearl bg-gradient-to-br from-sky-50 to-white border border-sky-200 rounded-2xl p-6 sm:p-8 text-center mt-10">
+      <h2 class="text-xl sm:text-2xl font-black text-slate-950 mb-2">{heading}</h2>
+      <p class="text-sm sm:text-base text-slate-700 max-w-2xl mx-auto mb-6">{sub}</p>
       <div class="flex flex-wrap justify-center gap-3">
-        <a href="tel:{PHONE}" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow">
+        <a href="tel:{PHONE}" class="btn-shimmer inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm sm:text-base shadow">
           {SVG_PHONE}
           <span>اتصل بالخط الساخن: <span dir="ltr">{PHONE}</span></span>
         </a>
@@ -61,17 +61,19 @@ def build_services_page():
         ("نقل السيارات التجارية والدفع الرباعي 4x4", "أسطول يتحمل أوزان الجيوب الثقيلة والفانات ومعدات المواقع الخفيفة مع أحزمة تثبيت إضافية للمحور الخلفي.", "/assets/images/cards/s4.webp", "/coverage.html"),
     ]
     cards_html = "\n".join(
-        f"""        <article class="bento-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+        f"""        <article class="glass-pearl rounded-2xl overflow-hidden flex flex-col justify-between group">
           <div>
-            <img src="{img}" alt="{t}" width="420" height="262" loading="lazy" class="w-full aspect-[16/10] object-cover">
+            <div class="overflow-hidden bg-slate-100">
+              <img src="{img}" alt="{t}" width="420" height="262" loading="lazy" class="w-full aspect-[16/10] object-cover group-hover:scale-105 transition duration-300">
+            </div>
             <div class="p-6">
-              <h3 class="text-lg font-extrabold text-slate-950 mb-2">{t}</h3>
+              <h3 class="text-lg font-extrabold text-slate-950 group-hover:text-sky-700 transition mb-2">{t}</h3>
               <p class="text-sm text-slate-700 leading-relaxed">{d}</p>
             </div>
           </div>
-          <div class="px-6 pb-5 flex items-center justify-between">
-            <a href="{lnk}" class="text-sm font-extrabold text-sky-700 hover:text-sky-900">التفاصيل والتغطية ←</a>
-            <a href="tel:{PHONE}" class="text-xs font-black bg-amber-400 text-slate-950 px-3 py-1.5 rounded-lg">اتصل الآن</a>
+          <div class="px-6 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <a href="{lnk}" class="text-sm font-extrabold text-sky-700 hover:text-sky-900 transition">التفاصيل والتغطية ←</a>
+            <a href="tel:{PHONE}" class="text-xs font-black bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-1.5 rounded-lg transition">اتصل الآن</a>
           </div>
         </article>"""
         for t, d, img, lnk in cards
@@ -95,10 +97,10 @@ def build_services_page():
 
   <main id="main-content" class="max-w-7xl mx-auto px-4 py-10">
     <div class="max-w-3xl mx-auto text-center mb-10">
-      <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold mb-3">حلول إنقاذ هيدروليكية متخصصة</span>
+      <span class="inline-block px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-extrabold mb-3">حلول إنقاذ هيدروليكية متخصصة</span>
       <h1 class="text-3xl sm:text-4xl font-black text-slate-950 mb-4">خدمات ونش إنقاذ وسحب سيارات السعيد في مصر 24 ساعة</h1>
       <p class="text-base text-slate-700 leading-relaxed">
-        يقدم أسطول <strong>{BRAND_NAME}</strong> منظومة إنقاذ ونقل سيارات متكاملة تغطي كافة حالات الأعطال المفاجئة، الحوادث المرورية، والرحلات بين المحافظات على مدار 24 ساعة عبر <a href="tel:{PHONE}" class="text-sky-700 font-black" dir="ltr">{PHONE}</a>.
+        يقدم أسطول <strong>{BRAND_NAME}</strong> منظومة إنقاذ ونقل سيارات متكاملة تغطي كافة حالات الأعطال المفاجئة، الحوادث المرورية، والرحلات بين المحافظات على مدار 24 ساعة عبر <a href="tel:{PHONE}" class="text-sky-800 font-black" dir="ltr">{PHONE}</a>.
       </p>
     </div>
 
@@ -108,16 +110,16 @@ def build_services_page():
 
     <div class="mb-10">
       <h2 class="text-xl sm:text-2xl font-black text-slate-950 mb-4 text-center">مقارنة الأمان الهندسية: سطحة السعيد 11° مقابل السحب التقليدي</h2>
-      {get_hydraulic_safety_diagram_svg()}
+      {get_hydraulic_infographic_card()}
     </div>
 
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm mb-10">
+    <section class="glass-pearl rounded-2xl p-6 sm:p-8 mb-10">
       <h2 class="text-2xl font-black text-slate-950 mb-4">مقارنة تقنيات السحب والرفع في أسطول السعيد</h2>
       <p class="text-sm text-slate-700 mb-5">نختار نوع الونش فور مكالمتك بناءً على ارتفاع شاسيه سيارتك، حالة ناقل الحركة الأوتوماتيك، ومكان التوقف الفعلي:</p>
       <div class="overflow-x-auto">
         <table class="w-full text-sm text-right border-collapse">
           <thead>
-            <tr class="bg-navy-900 text-white">
+            <tr class="bg-sky-800 text-white">
               <th class="p-3.5 rounded-tr-xl font-extrabold">نوع المعدة</th>
               <th class="p-3.5 font-extrabold">السيارات المناسبة</th>
               <th class="p-3.5 rounded-tl-xl font-extrabold">ميزة الأمان الأساسية</th>
@@ -145,18 +147,18 @@ def build_services_page():
     </section>
 
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <div class="glass-pearl rounded-2xl p-6">
         <h2 class="text-xl font-black text-slate-950 mb-3">شاهد توثيق أوناشنا بالفيديو</h2>
         <p class="text-sm text-slate-700 leading-relaxed mb-4">اطلع على فيديوهات حية لعمليات الرفع والإنقاذ الميداني على الطرق السريعة أو راجع <a href="/coverage.html" class="text-sky-700 font-bold underline">نقاط التمركز على الخريطة</a> و<a href="/pricing.html" class="text-sky-700 font-bold underline">دليل التسعير الواضح</a>.</p>
         <div class="flex flex-wrap gap-2">
-          <a href="/videos/winch-elsaeed-towing-action.html" class="px-4 py-2 rounded-xl bg-sky-700 text-white text-sm font-bold">مقطع الرفع الاحترافي</a>
-          <a href="/videos/winch-elsaeed-highway-rescue.html" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-sm font-bold">مقطع إنقاذ الطريق السريع</a>
+          <a href="/videos/winch-elsaeed-towing-action.html" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-sm font-bold transition">مقطع الرفع الاحترافي</a>
+          <a href="/videos/winch-elsaeed-highway-rescue.html" class="px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 hover:border-sky-500 text-slate-900 text-sm font-bold transition">مقطع إنقاذ الطريق السريع</a>
         </div>
       </div>
 
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <div class="glass-pearl rounded-2xl p-6">
         <h2 class="text-xl font-black text-slate-950 mb-3">روابط سريعة حسب المنطقة والحالة</h2>
-        <ul class="space-y-2 text-sm text-sky-800 font-bold">
+        <ul class="space-y-2 text-sm text-sky-700 font-bold">
           <li><a href="/blog/agrab-winch-qarib-meni.html" class="hover:underline">طلب أقرب ونش إنقاذ قريب مني الآن</a></li>
           <li><a href="/blog/winch-daeri-cairo.html" class="hover:underline">ونش إنقاذ الطريق الدائري ومحور 26 يوليو</a></li>
           <li><a href="/blog/winch-tagamoa-new-cairo.html" class="hover:underline">ونش التجمع الخامس والقاهرة الجديدة</a></li>
@@ -208,19 +210,19 @@ def build_coverage_page():
     ]
 
     area_cards = "\n".join(
-        f"""        <article class="bento-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
+        f"""        <article class="glass-pearl rounded-2xl overflow-hidden flex flex-col justify-between group">
           <div>
-            <div class="relative">
-              <img src="{img}" alt="ونش إنقاذ السعيد في {t}" width="420" height="262" loading="lazy" class="w-full aspect-[16/10] object-cover">
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-black">{eta}</span>
+            <div class="relative overflow-hidden bg-slate-100">
+              <img src="{img}" alt="ونش إنقاذ السعيد في {t}" width="420" height="262" loading="lazy" class="w-full aspect-[16/10] object-cover group-hover:scale-105 transition duration-300">
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-black shadow-sm">{eta}</span>
             </div>
             <div class="p-5">
-              <h3 class="text-lg font-extrabold text-slate-950 mb-2">{t}</h3>
+              <h3 class="text-lg font-extrabold text-slate-950 group-hover:text-sky-700 transition mb-2">{t}</h3>
               <p class="text-sm text-slate-700 leading-relaxed">{d}</p>
             </div>
           </div>
-          <div class="px-5 pb-5">
-            <a href="{lnk}" class="inline-flex items-center gap-1 text-sm font-extrabold text-sky-700 hover:text-sky-900">دليل المنطقة الكامل ←</a>
+          <div class="px-5 pb-5 pt-3 border-t border-slate-100">
+            <a href="{lnk}" class="inline-flex items-center gap-1 text-sm font-extrabold text-sky-700 hover:text-sky-900 transition">دليل المنطقة الكامل ←</a>
           </div>
         </article>"""
         for t, d, lnk, img, eta in areas
@@ -235,10 +237,10 @@ def build_coverage_page():
 
   <main id="main-content" class="max-w-7xl mx-auto px-4 py-10">
     <div class="max-w-3xl mx-auto text-center mb-10">
-      <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold mb-3">خريطة الانتشار الاستراتيجي</span>
+      <span class="inline-block px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-extrabold mb-3">خريطة الانتشار الاستراتيجي</span>
       <h1 class="text-3xl sm:text-4xl font-black text-slate-950 mb-4">مناطق تغطية ونش إنقاذ السعيد في القاهرة والجيزة ومصر</h1>
       <p class="text-base text-slate-700 leading-relaxed">
-        لا ينطلق الونش من جراج بعيد ليؤخرك لساعات؛ موزّع أسطول <strong>{BRAND_NAME}</strong> مباشرة قرب الميادين الرئيسية ومداخل الطرق السريعة لتصلك أقرب سطحة خلال دقائق عبر <a href="tel:{PHONE}" class="text-sky-700 font-black" dir="ltr">{PHONE}</a>.
+        لا ينطلق الونش من جراج بعيد ليؤخرك لساعات؛ موزّع أسطول <strong>{BRAND_NAME}</strong> مباشرة قرب الميادين الرئيسية ومداخل الطرق السريعة لتصلك أقرب سطحة خلال دقائق عبر <a href="tel:{PHONE}" class="text-sky-800 font-black" dir="ltr">{PHONE}</a>.
       </p>
     </div>
 
@@ -246,23 +248,23 @@ def build_coverage_page():
       {area_cards}
     </div>
 
-    <div class="bg-[#071121] rounded-3xl p-6 mb-10 border border-sky-500/25">
-      <h2 class="text-xl font-black text-white mb-4 text-center">خريطة شبكة الارتكاز الثمانية حول القاهرة والجيزة</h2>
-      {get_network_hub_diagram_svg()}
+    <div class="mb-10">
+      <h2 class="text-xl sm:text-2xl font-black text-slate-950 mb-4 text-center">خريطة شبكة الارتكاز الثمانية حول القاهرة والجيزة</h2>
+      {get_radar_network_infographic_card()}
     </div>
 
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+    <section class="glass-pearl rounded-2xl p-6 sm:p-8">
       <h2 class="text-2xl font-black text-slate-950 mb-3">تغطية إضافية وروابط سريعة لكل الأحياء</h2>
       <p class="text-sm text-slate-700 mb-5">انتقل مباشرة لدليل منطقتك لمعرفة نقاط التمركز، متوسط وقت الوصول، وخيارات التوصيل لأقرب مركز صيانة:</p>
       <div class="flex flex-wrap gap-2.5">
-        <a href="/blog/winch-heliopolis-masr-gedida.html" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-900 font-bold text-sm">مصر الجديدة والنزهة</a>
-        <a href="/blog/winch-shorouk-badr.html" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-900 font-bold text-sm">الشروق وبدر</a>
-        <a href="/blog/winch-salam-herfeyein-nahda.html" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-900 font-bold text-sm">السلام والحرفيين والنهضة</a>
-        <a href="/blog/winch-suez-road.html" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-900 font-bold text-sm">طريق السويس الصحراوي</a>
-        <a href="/blog/winch-alex-desert-road.html" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-900 font-bold text-sm">طريق الإسكندرية الصحراوي</a>
-        <a href="/blog/winch-offers-discounts-cairo.html" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-900 font-bold text-sm">عروض القاهرة والمحافظات</a>
-        <a href="/services.html" class="px-3.5 py-2 rounded-xl bg-sky-700 text-white font-bold text-sm">كل خدمات الأوناش</a>
-        <a href="/pricing.html" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-sm">جدول الأسعار</a>
+        <a href="/blog/winch-heliopolis-masr-gedida.html" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-500 hover:bg-sky-50 text-slate-900 font-bold text-sm transition">مصر الجديدة والنزهة</a>
+        <a href="/blog/winch-shorouk-badr.html" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-500 hover:bg-sky-50 text-slate-900 font-bold text-sm transition">الشروق وبدر</a>
+        <a href="/blog/winch-salam-herfeyein-nahda.html" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-500 hover:bg-sky-50 text-slate-900 font-bold text-sm transition">السلام والحرفيين والنهضة</a>
+        <a href="/blog/winch-suez-road.html" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-500 hover:bg-sky-50 text-slate-900 font-bold text-sm transition">طريق السويس الصحراوي</a>
+        <a href="/blog/winch-alex-desert-road.html" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-500 hover:bg-sky-50 text-slate-900 font-bold text-sm transition">طريق الإسكندرية الصحراوي</a>
+        <a href="/blog/winch-offers-discounts-cairo.html" class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-500 hover:bg-sky-50 text-slate-900 font-bold text-sm transition">عروض القاهرة والمحافظات</a>
+        <a href="/services.html" class="px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-bold text-sm transition">كل خدمات الأوناش</a>
+        <a href="/pricing.html" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition">جدول الأسعار</a>
       </div>
     </section>
 
@@ -303,41 +305,41 @@ def build_pricing_page():
 
   <main id="main-content" class="max-w-7xl mx-auto px-4 py-10">
     <div class="max-w-3xl mx-auto text-center mb-10">
-      <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold mb-3">سياسة تسعير واضحة قبل التحرك</span>
+      <span class="inline-block px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-extrabold mb-3">سياسة تسعير واضحة قبل التحرك</span>
       <h1 class="text-3xl sm:text-4xl font-black text-slate-950 mb-4">دليل أسعار ونش إنقاذ السيارات في مصر 2026</h1>
       <p class="text-base text-slate-700 leading-relaxed">
-        في <strong>{BRAND_NAME}</strong> نرفض استغلال ظرف السائق على الطريق. تتعرف على السعر التقديري عبر الحاسبة أو خلال مكالمة سريعة على <a href="tel:{PHONE}" class="text-sky-700 font-black" dir="ltr">{PHONE}</a> قبل إرسال الونش.
+        في <strong>{BRAND_NAME}</strong> نرفض استغلال ظرف السائق على الطريق. تتعرف على السعر التقديري عبر الحاسبة أو خلال مكالمة سريعة على <a href="tel:{PHONE}" class="text-sky-800 font-black" dir="ltr">{PHONE}</a> قبل إرسال الونش.
       </p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 items-start">
       <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <article class="glass-pearl rounded-2xl overflow-hidden">
           <img src="/assets/images/cards/winch-luxury-car-flatbed.webp" alt="سحب ملاكي داخل القاهرة" width="420" height="262" loading="lazy" class="w-full aspect-[16/10] object-cover">
           <div class="p-5">
             <h2 class="text-lg font-extrabold text-slate-950 mb-2">مشاوير الملاكي داخل الحي</h2>
             <p class="text-sm text-slate-700 mb-3">تسعير اقتصادي لنقل السيدان والهاتشباك لأقرب ورشة صيانة أو محطة وقود في نفس النطاق الجغرافي.</p>
-            <span class="inline-block text-xs font-black text-sky-800 bg-sky-100 px-3 py-1 rounded-lg">بداية تسعير اقتصادي عادل</span>
+            <span class="inline-block text-xs font-black text-sky-800 bg-sky-50 border border-sky-200 px-3 py-1 rounded-lg">بداية تسعير اقتصادي عادل</span>
           </div>
         </article>
 
-        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <article class="glass-pearl rounded-2xl overflow-hidden">
           <img src="/assets/images/cards/winch-porsche-towing.webp" alt="سحب سيارات SUV وفارهة" width="420" height="262" loading="lazy" class="w-full aspect-[16/10] object-cover">
           <div class="p-5">
             <h2 class="text-lg font-extrabold text-slate-950 mb-2">الدفع الرباعي والسيارات الفارهة</h2>
             <p class="text-sm text-slate-700 mb-3">أوناش فلات بد هيدروليك متزنة لتحميل SUV والـ EV بأربطة خاصة دون أي احتكاك أو ضغط على نظام التعليق.</p>
-            <span class="inline-block text-xs font-black text-sky-800 bg-sky-100 px-3 py-1 rounded-lg">تشمل أربطة العجل الكاملة</span>
+            <span class="inline-block text-xs font-black text-amber-900 bg-amber-50 border border-amber-200 px-3 py-1 rounded-lg">تشمل أربطة العجل الكاملة</span>
           </div>
         </article>
 
-        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm sm:col-span-2">
+        <article class="glass-pearl rounded-2xl overflow-hidden sm:col-span-2">
           <div class="p-6">
             <h2 class="text-xl font-black text-slate-950 mb-3">العوامل الأربعة المحددة للتكلفة الفعلية</h2>
             <ul class="space-y-2.5 text-sm text-slate-700 list-disc pr-5">
-              <li><strong>المسافة الكيلومترية:</strong> المسافة بين نقطة التوقف والوجهة المطلوبة عبر أقصر مسار متاح.</li>
-              <li><strong>حجم ووزن المركبة:</strong> الملاكي المدمج يختلف عن الدفع الرباعي الكبير أو الفانات التجارية.</li>
-              <li><strong>جاهزية الحركة:</strong> تحرك الإطارات بحرية مقارنة بوجود كسر بالعفشة أو حاجة لانتشال بالوايرات.</li>
-              <li><strong>الخصم التلقائي للمسافات:</strong> خصم مباشر حتى 20% عند النقل بين القاهرة والمحافظات.</li>
+              <li><strong class="text-slate-950">المسافة الكيلومترية:</strong> المسافة بين نقطة التوقف والوجهة المطلوبة عبر أقصر مسار متاح.</li>
+              <li><strong class="text-slate-950">حجم ووزن المركبة:</strong> الملاكي المدمج يختلف عن الدفع الرباعي الكبير أو الفانات التجارية.</li>
+              <li><strong class="text-slate-950">جاهزية الحركة:</strong> تحرك الإطارات بحرية مقارنة بوجود كسر بالعفشة أو حاجة لانتشال بالوايرات.</li>
+              <li><strong class="text-slate-950">الخصم التلقائي للمسافات:</strong> خصم مباشر حتى 20% عند النقل بين القاهرة والمحافظات.</li>
             </ul>
             <div class="mt-4 flex flex-wrap gap-3 text-sm font-bold text-sky-700">
               <a href="/blog/ar5as-winch-enqaz-misr.html" class="underline">تفاصيل أرخص ونش إنقاذ</a>
@@ -354,11 +356,11 @@ def build_pricing_page():
         </article>
       </div>
 
-      <div id="calc-form" class="lg:col-span-5 bg-navy-900 border border-sky-400/35 rounded-2xl p-6 text-white shadow-xl space-y-4">
-        <h2 class="text-xl font-black text-white">احسب سعرك التقديري الآن</h2>
+      <div id="calc-form" class="lg:col-span-5 glass-pearl rounded-2xl p-6 text-slate-900 shadow-lg space-y-4">
+        <h2 class="text-xl font-black text-slate-950">احسب سعرك التقديري الآن</h2>
         <div>
-          <label for="calc-zone" class="block text-xs font-bold text-slate-200 mb-1">المنطقة</label>
-          <select id="calc-zone" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm font-bold">
+          <label for="calc-zone" class="block text-xs font-bold text-slate-700 mb-1">المنطقة</label>
+          <select id="calc-zone" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-bold focus:outline-none focus:border-sky-600">
             <option value="cairo-center" data-eta="12 - 16 دقيقة">وسط البلد / الجيزة / المهندسين</option>
             <option value="daeri" data-eta="10 - 15 دقيقة">الطريق الدائري / محور 26 يوليو</option>
             <option value="new-cairo" data-eta="12 - 18 دقيقة">التجمع الخامس / القاهرة الجديدة</option>
@@ -367,8 +369,8 @@ def build_pricing_page():
           </select>
         </div>
         <div>
-          <label for="calc-vehicle" class="block text-xs font-bold text-slate-200 mb-1">نوع السيارة</label>
-          <select id="calc-vehicle" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm font-bold">
+          <label for="calc-vehicle" class="block text-xs font-bold text-slate-700 mb-1">نوع السيارة</label>
+          <select id="calc-vehicle" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-bold focus:outline-none focus:border-sky-600">
             <option value="500">ملاكي / سيدان</option>
             <option value="650">دفع رباعي SUV</option>
             <option value="750">فارهة / كهربائية EV</option>
@@ -376,24 +378,24 @@ def build_pricing_page():
           </select>
         </div>
         <div>
-          <label for="calc-distance" class="block text-xs font-bold text-slate-200 mb-1">المسافة</label>
-          <select id="calc-distance" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-white text-sm font-bold">
+          <label for="calc-distance" class="block text-xs font-bold text-slate-700 mb-1">المسافة</label>
+          <select id="calc-distance" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm font-bold focus:outline-none focus:border-sky-600">
             <option value="0">حتى 15 كم (داخل المنطقة)</option>
             <option value="250">15 – 35 كم (بين المناطق)</option>
             <option value="650">مسافات طويلة / أطراف القاهرة</option>
           </select>
         </div>
-        <div class="grid grid-cols-2 gap-3 bg-navy-950 border border-slate-800 rounded-xl p-3.5">
-          <div><span class="block text-[11px] text-slate-400">الوصول</span><span id="calc-eta-result" class="text-sm font-black text-sky-400">12 - 16 دقيقة</span></div>
-          <div><span class="block text-[11px] text-slate-400">التكلفة التقديرية</span><span id="calc-price-result" class="text-sm font-black text-amber-400">500 - 680 ج.م</span></div>
+        <div class="grid grid-cols-2 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+          <div><span class="block text-[11px] text-slate-600">الوصول</span><span id="calc-eta-result" class="text-sm font-black text-sky-700">12 - 16 دقيقة</span></div>
+          <div><span class="block text-[11px] text-slate-600">التكلفة التقديرية</span><span id="calc-price-result" class="text-sm font-black text-amber-800">500 - 680 ج.م</span></div>
         </div>
-        <button id="calc-submit-btn" type="button" class="w-full py-3 rounded-xl bg-sky-700 text-white font-black text-sm">احسب السعر المبدئي</button>
-        <a id="calc-wa-link" href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-amber-400 text-slate-950 font-black text-sm text-center">تثبيت السعر عبر واتساب</a>
+        <button id="calc-submit-btn" type="button" class="w-full py-3 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-black text-sm transition">احسب السعر المبدئي</button>
+        <a id="calc-wa-link" href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="btn-shimmer block w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm text-center transition">تثبيت السعر عبر واتساب</a>
       </div>
     </div>
 
     <div class="space-y-3">
-      {"".join(f'<details class="group bg-white border border-slate-200 rounded-2xl p-5"><summary class="font-extrabold text-slate-950 cursor-pointer list-none flex items-center justify-between"><span>{q}</span><span class="text-sky-700 text-xl font-black transition-transform group-open:rotate-45 inline-block" aria-hidden="true">+</span></summary><p class="mt-2.5 text-sm text-slate-700">{a}</p></details>' for q, a in faqs)}
+      {"".join(f'<details class="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm"><summary class="font-extrabold text-slate-950 cursor-pointer list-none flex items-center justify-between"><span>{q}</span><span class="text-sky-700 text-xl font-black transition-transform group-open:rotate-45 inline-block" aria-hidden="true">+</span></summary><p class="mt-2.5 text-sm text-slate-700">{a}</p></details>' for q, a in faqs)}
     </div>
 
     {_cta_banner("تعرف على السعر النهائي لسيارتك الآن في مكالمة مدتها 30 ثانية", f"اتصل بغرفة عمليات ونش السعيد على {PHONE} دون أي التزام مسبق.")}
@@ -426,7 +428,7 @@ def build_about_page():
 
   <main id="main-content" class="max-w-5xl mx-auto px-4 py-10">
     <div class="text-center mb-10">
-      <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold mb-3">الثقة والانضباط الميداني</span>
+      <span class="inline-block px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-extrabold mb-3">الثقة والانضباط الميداني</span>
       <h1 class="text-3xl sm:text-4xl font-black text-slate-950 mb-4">من نحن — {BRAND_NAME} لإنقاذ ونقل السيارات في مصر</h1>
       <p class="text-base text-slate-700 leading-relaxed max-w-3xl mx-auto">
         انطلقنا برؤية واضحة: تحويل تجربة طلب ونش الإنقاذ في مصر من قلق التأخير والمفاوضات المرهقة إلى استجابة سريعة، معدة هيدروليكية حديثة، وسعر عادل ومعلن قبل التحرك.
@@ -435,16 +437,16 @@ def build_about_page():
 
     <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white mb-10">
       <img src="/assets/images/winch-hero-fleet.webp" alt="ونش هيدروليك السعيد أثناء تحميل سيارة سيدان" width="800" height="600" class="w-full max-h-[420px] object-cover">
-      <div class="p-5 bg-navy-900 text-slate-200 text-sm font-bold">أسطول السعيد للإنقاذ السريع — انتشار فعلي في القاهرة الكبرى والجيزة والطرق السريعة 24 ساعة.</div>
+      <div class="p-5 bg-sky-50 border-t border-slate-200 text-slate-800 text-sm font-bold">أسطول السعيد للإنقاذ السريع — انتشار فعلي في القاهرة الكبرى والجيزة والطرق السريعة 24 ساعة.</div>
     </div>
 
     <div class="mb-10">
       <h2 class="text-xl font-black text-slate-950 mb-4 text-center">مراحل تشغيل وإنقاذ السعيد من الاتصال للتسليم</h2>
-      {get_dispatch_timeline_diagram_svg()}
+      {get_rescue_flow_cards()}
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <div class="glass-pearl rounded-2xl p-6">
         <h2 class="text-xl font-black text-slate-950 mb-3">معايير التشغيل لدينا</h2>
         <ul class="space-y-2.5 text-sm text-slate-700 list-disc pr-5">
           <li>فحص دوري لمضخات الهيدروليك والوايرات وأحزمة تثبيت الإطارات قبل كل وردية.</li>
@@ -453,29 +455,29 @@ def build_about_page():
           <li>استبعاد الأسلوب التجاري العشوائي والالتزام التام بأمان شاسيه المركبة.</li>
         </ul>
       </div>
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <div class="glass-pearl rounded-2xl p-6">
         <h2 class="text-xl font-black text-slate-950 mb-3">ماذا يميز خدمة ونش السعيد؟</h2>
         <ul class="space-y-2.5 text-sm text-slate-700 list-disc pr-5">
-          <li><strong>زمن استجابة 15 دقيقة:</strong> بتمركز حقيقي لا بوهم مركزي في جراج واحد.</li>
-      <li><strong>تغطية متعددة الطبقات:</strong> من قلب <a href="/blog/winch-downtown-cairo.html" class="text-sky-700 font-bold underline">وسط البلد</a> حتى <a href="/blog/winch-new-capital.html" class="text-sky-700 font-bold underline">العاصمة الإدارية</a> و<a href="/blog/winch-sheikh-zayed-6-october.html" class="text-sky-700 font-bold underline">زايد وأكتوبر</a>، أو اتصل على <a href="tel:{PHONE}" class="text-sky-700 font-black" dir="ltr">{PHONE}</a>.</li>
-      <li><strong>تسعير معلن:</strong> راجع <a href="/pricing.html" class="text-sky-700 font-bold underline">صفحة الأسعار</a> وتصفح <a href="/coverage.html" class="text-sky-700 font-bold underline">نقاط الانتشار</a> وتأكد بنفسك.</li>
-      <li><strong>مستند مرئي حقيقي:</strong> تصفح <a href="/videos/winch-elsaeed-towing-action.html" class="text-sky-700 font-bold underline">توثيقات الفيديو</a> أو <a href="/blog/" class="text-sky-700 font-bold underline">دليل الإنقاذ</a>.</li>
+          <li><strong class="text-slate-950">زمن استجابة 15 دقيقة:</strong> بتمركز حقيقي لا بوهم مركزي في جراج واحد.</li>
+          <li><strong class="text-slate-950">تغطية متعددة الطبقات:</strong> من قلب <a href="/blog/winch-downtown-cairo.html" class="text-sky-700 font-bold underline">وسط البلد</a> حتى <a href="/blog/winch-new-capital.html" class="text-sky-700 font-bold underline">العاصمة الإدارية</a> و<a href="/blog/winch-sheikh-zayed-6-october.html" class="text-sky-700 font-bold underline">زايد وأكتوبر</a>، أو اتصل على <a href="tel:{PHONE}" class="text-sky-800 font-black" dir="ltr">{PHONE}</a>.</li>
+          <li><strong class="text-slate-950">تسعير معلن:</strong> راجع <a href="/pricing.html" class="text-sky-700 font-bold underline">صفحة الأسعار</a> وتصفح <a href="/coverage.html" class="text-sky-700 font-bold underline">نقاط الانتشار</a> وتأكد بنفسك.</li>
+          <li><strong class="text-slate-950">مستند مرئي حقيقي:</strong> تصفح <a href="/videos/winch-elsaeed-towing-action.html" class="text-sky-700 font-bold underline">توثيقات الفيديو</a> أو <a href="/blog/" class="text-sky-700 font-bold underline">دليل الإنقاذ</a>.</li>
         </ul>
       </div>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
-      <figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+      <figure class="glass-pearl rounded-2xl overflow-hidden">
         <img src="/assets/images/cards/winch-rescue-cairo-3.webp" alt="كابتن ونش السعيد أمام شاحنة السحب Isuzu" width="420" height="262" loading="lazy" class="w-full aspect-[16/10] object-cover">
-        <figcaption class="p-3 text-xs font-bold text-slate-800">فريق التشغيل الميداني — ونش السعيد</figcaption>
+        <figcaption class="p-3 text-xs font-bold text-slate-800 border-t border-slate-100">فريق التشغيل الميداني — ونش السعيد</figcaption>
       </figure>
-      <figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+      <figure class="glass-pearl rounded-2xl overflow-hidden">
         <img src="/assets/images/cards/winch-red-truck-patrol.webp" alt="ونش السعيد في مهمة إنقاذ أمام قلعة صلاح الدين" width="420" height="262" loading="lazy" class="w-full aspect-[16/10] object-cover">
-        <figcaption class="p-3 text-xs font-bold text-slate-800">انتشار داخل أحياء القاهرة التاريخية</figcaption>
+        <figcaption class="p-3 text-xs font-bold text-slate-800 border-t border-slate-100">انتشار داخل أحياء القاهرة التاريخية</figcaption>
       </figure>
-      <figure class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+      <figure class="glass-pearl rounded-2xl overflow-hidden">
         <img src="/assets/images/cards/winch-cupra-safe-loading.webp" alt="تحميل آمن لسيارة على سطحة السعيد" width="420" height="262" loading="lazy" class="w-full aspect-[16/10] object-cover">
-        <figcaption class="p-3 text-xs font-bold text-slate-800">تثبيت آمن بالإطارات دون خدش</figcaption>
+        <figcaption class="p-3 text-xs font-bold text-slate-800 border-t border-slate-100">تثبيت آمن بالإطارات دون خدش</figcaption>
       </figure>
     </div>
 
@@ -509,59 +511,59 @@ def build_contact_page():
 
   <main id="main-content" class="max-w-5xl mx-auto px-4 py-10">
     <div class="text-center mb-10">
-      <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold mb-3">غرفة عمليات متاحة 24 ساعة</span>
+      <span class="inline-block px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-extrabold mb-3">غرفة عمليات متاحة 24 ساعة</span>
       <h1 class="text-3xl sm:text-4xl font-black text-slate-950 mb-4">اتصل بونش إنقاذ {BRAND_NAME} الآن</h1>
       <p class="text-base text-slate-700 max-w-2xl mx-auto">نستقبل اتصالات الطوارئ وطلبات النقل المجدول طوال أيام الأسبوع، مع توجيه أقرب وحدة فوراً بمجرد تحديد موقعك.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-      <div class="bg-navy-900 text-white rounded-2xl p-6 border border-sky-400/30 shadow-lg space-y-4">
-        <h2 class="text-xl font-black">قنوات التواصل المباشرة</h2>
-        <div class="bg-navy-950 border border-slate-800 rounded-xl p-4">
-          <span class="text-xs font-bold text-sky-400 block mb-1">خط الطوارئ الهاتفي الموحد</span>
-          <a href="tel:{PHONE}" class="text-2xl font-black text-amber-400" dir="ltr">{PHONE}</a>
+      <div class="glass-pearl text-slate-900 rounded-2xl p-6 space-y-4">
+        <h2 class="text-xl font-black text-slate-950">قنوات التواصل المباشرة</h2>
+        <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-4">
+          <span class="text-xs font-bold text-sky-800 block mb-1">خط الطوارئ الهاتفي الموحد</span>
+          <a href="tel:{PHONE}" class="text-2xl font-black text-slate-950 hover:text-sky-700" dir="ltr">{PHONE}</a>
         </div>
-        <div class="bg-navy-950 border border-slate-800 rounded-xl p-4">
-          <span class="text-xs font-bold text-emerald-400 block mb-1">إرسال اللوكيشن عبر واتساب</span>
-          <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="text-sm font-black text-white underline">اضغط لبدء محادثة واتساب فورية ←</a>
+        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+          <span class="text-xs font-bold text-emerald-800 block mb-1">إرسال اللوكيشن عبر واتساب</span>
+          <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="text-sm font-black text-emerald-800 underline">اضغط لبدء محادثة واتساب فورية ←</a>
         </div>
-        <div class="bg-navy-950 border border-slate-800 rounded-xl p-4">
-          <span class="text-xs font-bold text-slate-400 block mb-1">طلب استدعاء عاجل للطريق السريع</span>
-          <a href="tel:{PHONE}" class="inline-flex items-center gap-2 text-sm font-black text-amber-400 underline" dir="ltr">اتصل الآن: {PHONE}</a>
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+          <span class="text-xs font-bold text-amber-900 block mb-1">طلب استدعاء عاجل للطريق السريع</span>
+          <a href="tel:{PHONE}" class="inline-flex items-center gap-2 text-sm font-black text-slate-950 underline" dir="ltr">اتصل الآن: {PHONE}</a>
         </div>
-        <div class="pt-2 text-xs text-slate-300 leading-relaxed">
-          روابط مفيدة قبل الطلب: <a href="/services.html" class="text-amber-400 underline">أنواع الأوناش</a> • <a href="/coverage.html" class="text-amber-400 underline">نقاط التغطية</a> • <a href="/pricing.html" class="text-amber-400 underline">حاسبة الأسعار</a> • <a href="mailto:{EMAIL}" class="text-sky-400 underline">{EMAIL}</a>
+        <div class="pt-2 text-xs text-slate-700 leading-relaxed">
+          روابط مفيدة قبل الطلب: <a href="/services.html" class="text-sky-700 font-bold underline">أنواع الأوناش</a> • <a href="/coverage.html" class="text-sky-700 font-bold underline">نقاط التغطية</a> • <a href="/pricing.html" class="text-sky-700 font-bold underline">حاسبة الأسعار</a> • <a href="mailto:{EMAIL}" class="text-sky-700 font-bold underline">{EMAIL}</a>
         </div>
       </div>
 
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <div class="glass-pearl rounded-2xl p-6">
         <h2 class="text-xl font-black text-slate-950 mb-1">نموذج طلب ونش سريع عبر واتساب</h2>
         <p class="text-xs text-slate-600 mb-4">املأ البيانات التالية لإرسال رسالتك جاهزة مباشرة لفريق المتابعة.</p>
         <form id="quick-dispatch-form" class="space-y-3">
           <div>
             <label for="qd-area" class="block text-xs font-bold text-slate-700 mb-1">مكان التوقف الحالي</label>
-            <input id="qd-area" type="text" required placeholder="مثال: شارع التسعين أو محور 26 يوليو" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm">
+            <input id="qd-area" type="text" required placeholder="مثال: شارع التسعين أو محور 26 يوليو" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-sky-600">
           </div>
           <div>
             <label for="qd-car" class="block text-xs font-bold text-slate-700 mb-1">نوع وموديل السيارة</label>
-            <input id="qd-car" type="text" required placeholder="مثال: كيا سبورتاج" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm">
+            <input id="qd-car" type="text" required placeholder="مثال: كيا سبورتاج" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-sky-600">
           </div>
           <div>
             <label for="qd-issue" class="block text-xs font-bold text-slate-700 mb-1">سبب العطل</label>
-            <input id="qd-issue" type="text" placeholder="مثال: ارتفاع حرارة / عطل بطارية" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm">
+            <input id="qd-issue" type="text" placeholder="مثال: ارتفاع حرارة / عطل بطارية" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-sky-600">
           </div>
           <div>
             <label for="qd-phone" class="block text-xs font-bold text-slate-700 mb-1">رقم هاتفك</label>
-            <input id="qd-phone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm">
+            <input id="qd-phone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-sky-600">
           </div>
-          <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-black text-sm shadow">
+          <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-black text-sm shadow transition">
             إرسال تفاصيل الطلب عبر واتساب
           </button>
         </form>
       </div>
     </div>
 
-    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+    <div class="glass-pearl rounded-2xl p-6">
       <h2 class="text-xl font-black text-slate-950 mb-3">أربع خطوات تنقذ وقتك أثناء انتظار الونش</h2>
       <ol class="space-y-2 text-sm text-slate-700 list-decimal pr-5">
         <li>انقل السيارة لأقصى يمين الطريق أو كتف الأسفلت إن أمكن، وشغل إشارات الانتظار الرباعية فوراً.</li>
@@ -578,7 +580,7 @@ def build_contact_page():
 
 
 def build_legal_and_thank_you_pages():
-    # 1. Privacy Policy (Rich clean page + canonical + helpful links so audit has 0 warnings)
+    # 1. Privacy Policy (Daylight Pearl)
     priv_canon = f"{DOMAIN}/privacy-policy.html"
     priv_html = f"""{get_head(f"سياسة الخصوصية وحماية البيانات | {BRAND_NAME}", f"سياسة الخصوصية الرسمية لموقع {BRAND_NAME} لخدمات إنقاذ ونقل السيارات في مصر ({PHONE}): كيفية معالجة بيانات الموقع الجغرافي والاتصال.", priv_canon)}
 {generate_local_business_schema("سياسة الخصوصية - ونش السعيد", priv_canon)}
@@ -637,25 +639,25 @@ def build_legal_and_thank_you_pages():
     ty_canon = f"{DOMAIN}/thank-you.html"
     ty_html = f"""{get_head(f"تم استلام طلبك بنجاح | {BRAND_NAME}", f"تم تأكيد طلب ونش إنقاذ السعيد. للتحرك العاجل تواصل مباشرة على الخط الساخن {PHONE} على مدار 24 ساعة.", ty_canon, noindex=True)}
 </head>
-<body class="bg-navy-950 text-white antialiased">
+<body class="bg-slate-50 text-slate-900 antialiased">
 {get_header()}
 {generate_breadcrumbs_html([("الرئيسية", "/"), ("تأكيد الطلب", None)])}
   <main id="main-content" class="max-w-3xl mx-auto px-4 py-14 text-center">
-    <div class="bg-navy-900 border border-sky-400/35 rounded-2xl p-8 sm:p-10 shadow-2xl space-y-5">
+    <div class="glass-pearl border border-sky-200 rounded-2xl p-8 sm:p-10 space-y-5">
       <div class="w-16 h-16 rounded-2xl bg-emerald-700 text-white flex items-center justify-center mx-auto text-3xl font-black shadow">✓</div>
-      <h1 class="text-3xl font-black text-white">شكراً لتواصلك مع {BRAND_NAME}</h1>
-      <p class="text-base text-slate-300 leading-relaxed">تم تسجيل طلبك وسيتولى مسؤول المتابعة التوجيه الفوري لأقرب ونش إنقاذ سيارات قريب من موقعك خلال دقائق.</p>
+      <h1 class="text-3xl font-black text-slate-950">شكراً لتواصلك مع {BRAND_NAME}</h1>
+      <p class="text-base text-slate-700 leading-relaxed">تم تسجيل طلبك وسيتولى مسؤول المتابعة التوجيه الفوري لأقرب ونش إنقاذ سيارات قريب من موقعك خلال دقائق.</p>
       <div class="py-3">
-        <span class="text-xs font-bold text-sky-400 block mb-1">للاستعجال الفوري اتصل مباشرة:</span>
-        <a href="tel:{PHONE}" class="text-3xl font-black text-amber-400" dir="ltr">{PHONE}</a>
+        <span class="text-xs font-bold text-sky-700 block mb-1">للاستعجال الفوري اتصل مباشرة:</span>
+        <a href="tel:{PHONE}" class="text-3xl font-black text-slate-950" dir="ltr">{PHONE}</a>
       </div>
       <div class="flex flex-wrap justify-center gap-3">
-        <a href="tel:{PHONE}" class="px-6 py-3.5 rounded-xl bg-amber-400 text-slate-950 font-black text-sm">اتصال هاتفي فوري</a>
+        <a href="tel:{PHONE}" class="btn-shimmer px-6 py-3.5 rounded-xl bg-amber-400 text-slate-950 font-black text-sm">اتصال هاتفي فوري</a>
         <a href="/" class="px-6 py-3.5 rounded-xl bg-sky-700 text-white font-black text-sm">العودة للرئيسية</a>
-        <a href="/coverage.html" class="px-5 py-3.5 rounded-xl bg-navy-800 border border-slate-700 text-slate-100 font-bold text-sm">مناطق التغطية</a>
-        <a href="/services.html" class="px-5 py-3.5 rounded-xl bg-navy-800 border border-slate-700 text-slate-100 font-bold text-sm">خدماتنا</a>
-        <a href="/pricing.html" class="px-5 py-3.5 rounded-xl bg-navy-800 border border-slate-700 text-slate-100 font-bold text-sm">الأسعار</a>
-        <a href="/blog/" class="px-5 py-3.5 rounded-xl bg-navy-800 border border-slate-700 text-slate-100 font-bold text-sm">دليل الإنقاذ</a>
+        <a href="/coverage.html" class="px-5 py-3.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 font-bold text-sm">مناطق التغطية</a>
+        <a href="/services.html" class="px-5 py-3.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 font-bold text-sm">خدماتنا</a>
+        <a href="/pricing.html" class="px-5 py-3.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 font-bold text-sm">الأسعار</a>
+        <a href="/blog/" class="px-5 py-3.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 font-bold text-sm">دليل الإنقاذ</a>
       </div>
     </div>
   </main>

@@ -30,8 +30,8 @@
     font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
     line-height: 1.85;
     letter-spacing: 0 !important;
-    background-color: #060d1a;
-    color: #f8fafc;
+    background-color: #f8fafc;
+    color: #0f172a;
     overflow-x: clip;
   }
 
@@ -45,24 +45,97 @@
   }
 }
 
-/* Word Highlight Hover Accents */
-.word-accent-gold {
-  color: #fbbf24;
-  transition: color 0.25s ease;
-}
-.word-accent-gold:hover {
-  color: #38bdf8;
+/* Subtle Architectural Daylight Grid Texture for Hero & Highlights */
+.elsaeed-dot-grid {
+  background-image: radial-gradient(rgba(2, 132, 199, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
-.word-accent-cyan {
-  color: #38bdf8;
+/* Interactive Word Color Highlights on Hover (Daylight Contrast Safe) */
+.word-accent-blue {
+  color: #0369a1;
   transition: color 0.25s ease;
 }
-.word-accent-cyan:hover {
-  color: #fbbf24;
+.word-accent-blue:hover {
+  color: #047857;
 }
 
-/* Interactive CTA Hover Sheen (Zero idle compositor/paint interference) */
+.word-accent-amber {
+  color: #b45309;
+  transition: color 0.25s ease;
+}
+.word-accent-amber:hover {
+  color: #0284c7;
+}
+
+/* Crisp Daylight Pearl Elevated Card */
+.glass-pearl {
+  background: #ffffff;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.glass-pearl:hover {
+  border-color: rgba(2, 132, 199, 0.55);
+  box-shadow: 0 18px 42px rgba(2, 132, 199, 0.11);
+  transform: translateY(-2px);
+}
+
+/* 3D Interactive Service Flip Cards (Light Pearl -> Sky Ice Flip on Desktop, Clean Stack on Mobile) */
+@media (min-width: 1024px) {
+  .flip-stage {
+    perspective: 1200px;
+  }
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    min-height: 360px;
+  }
+  .flip-stage:hover .flip-inner,
+  .flip-stage:focus-within .flip-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+}
+
+@media (max-width: 1023px) {
+  .flip-inner {
+    display: flex;
+    flex-direction: column;
+  }
+  .flip-front {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border-bottom: 0 !important;
+  }
+  .flip-back {
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+  }
+}
+
+/* Tilted Rescue Stepper Cards with Soft Sky Watermarks */
+.step-tilt-card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+}
+.step-tilt-card:hover {
+  transform: translateY(-6px) rotate(-0.8deg);
+  border-color: rgba(2, 132, 199, 0.65);
+  box-shadow: 0 20px 40px rgba(2, 132, 199, 0.12);
+}
+
+/* CTA Interactive Sheen on Hover (100% GPU Compositor) */
 .btn-shimmer {
   position: relative;
   overflow: hidden;
@@ -72,23 +145,23 @@
   position: absolute;
   inset: 0;
   width: 45%;
-  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.38) 50%, transparent 80%);
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
   transform: translateX(-180%);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 .btn-shimmer:hover::after {
   transform: translateX(300%);
 }
 
-/* GPU-Composited Gentle Opposing Corridor Glide on Desktop (0ms JS, 0 Reflow) */
+/* GPU-Composited Opposing Glide Strips on Desktop (0ms JS, 0 Forced Reflow) */
 @media (min-width: 1024px) {
   .glide-track-fwd {
-    animation: elsaeed-glide-fwd 22s ease-in-out infinite alternate;
+    animation: elsaeed-glide-fwd 24s ease-in-out infinite alternate;
     will-change: transform;
   }
   .glide-track-rev {
-    animation: elsaeed-glide-rev 24s ease-in-out infinite alternate;
+    animation: elsaeed-glide-rev 26s ease-in-out infinite alternate;
     will-change: transform;
   }
   .glide-wrap:hover .glide-track-fwd,
@@ -107,34 +180,6 @@
   100% { transform: translate3d(0, 0, 0); }
 }
 
-/* Kinetic Cards & Stepper Elevation */
-.kinetic-card {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-}
-.kinetic-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(2, 132, 199, 0.55);
-  box-shadow: 0 20px 38px rgba(7, 17, 33, 0.14);
-}
-
-.elsaeed-step-node {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.elsaeed-step-node:hover {
-  transform: translateY(-5px);
-  border-color: rgba(245, 158, 11, 0.65);
-  box-shadow: 0 18px 36px rgba(2, 132, 199, 0.22);
-}
-
-.bento-card {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
-}
-.bento-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(2, 132, 199, 0.5);
-  box-shadow: 0 18px 38px rgba(7, 17, 33, 0.12);
-}
-
 /* Smooth Scroll Strip without Visible Scrollbar */
 .no-scrollbar {
   -ms-overflow-style: none;
@@ -144,12 +189,12 @@
   display: none;
 }
 
-/* Article Typography & Components (:where keeps specificity 0 so Tailwind utilities win cleanly) */
+/* Crisp Daylight High-Contrast Article Typography (:where keeps 0 specificity so CTAs override cleanly) */
 :where(.article-prose) h2 {
   font-size: 1.45rem;
   font-weight: 800;
-  color: #071121;
-  margin-top: 2rem;
+  color: #0f172a;
+  margin-top: 2.1rem;
   margin-bottom: 0.9rem;
   padding-right: 0.85rem;
   border-right: 4px solid #0284c7;
@@ -159,7 +204,7 @@
 :where(.article-prose) h3 {
   font-size: 1.2rem;
   font-weight: 700;
-  color: #0f2340;
+  color: #0369a1;
   margin-top: 1.5rem;
   margin-bottom: 0.65rem;
   line-height: 1.5;
@@ -168,14 +213,18 @@
 :where(.article-prose) :where(p) {
   font-size: 1.05rem;
   line-height: 1.9;
-  color: #1e293b;
+  color: #334155;
   margin-bottom: 1.15rem;
+}
+
+:where(.article-prose) :where(strong) {
+  color: #0f172a;
 }
 
 :where(.article-prose) :where(ul, ol) {
   margin-bottom: 1.25rem;
   padding-right: 1.4rem;
-  color: #1e293b;
+  color: #334155;
 }
 
 :where(.article-prose) li {
@@ -209,10 +258,11 @@
     animation: none !important;
     transform: none !important;
   }
-  .elsaeed-step-node:hover,
-  .kinetic-card:hover,
-  .bento-card:hover {
-    transform: none;
+  .flip-inner,
+  .step-tilt-card,
+  .glass-pearl {
+    transition: none !important;
+    transform: none !important;
   }
   html {
     scroll-behavior: auto;

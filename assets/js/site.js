@@ -121,7 +121,7 @@
     });
   });
 
-  // 6. Interactive Vehicle Spec Switcher Tabs on Homepage
+  // 6. Interactive Vehicle Spec Switcher Tabs on Homepage (Daylight Pearl Theme)
   var vTabs = document.querySelectorAll('[data-vtab]');
   if (vTabs.length) {
     var vPanels = document.querySelectorAll('[data-vpanel]');
@@ -132,13 +132,40 @@
           var active = b.getAttribute('data-vtab') === target;
           b.setAttribute('aria-selected', active ? 'true' : 'false');
           b.className = active
-            ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-navy-950 text-amber-400 border-2 border-amber-400 shadow transition'
-            : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-800 border border-slate-300 hover:border-sky-600 transition';
+            ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-sky-700 text-white border border-sky-700 shadow-md transition'
+            : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-sky-500 hover:text-sky-700 transition';
         });
         vPanels.forEach(function (p) {
           if (p.getAttribute('data-vpanel') === target) p.classList.remove('hidden');
           else p.classList.add('hidden');
         });
+      });
+    });
+  }
+
+  // 6b. Hero Quick-Issue Selector Pills (Syncs WhatsApp link & Estimator vehicle preset)
+  var issuePills = document.querySelectorAll('[data-issue-pill]');
+  if (issuePills.length) {
+    issuePills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        var label = pill.getAttribute('data-issue-pill') || '';
+        var vehicleVal = pill.getAttribute('data-vehicle-preset');
+        var distVal = pill.getAttribute('data-dist-preset');
+        issuePills.forEach(function (p) {
+          var isSel = p === pill;
+          p.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          p.className = isSel
+            ? 'px-3 py-1.5 rounded-full text-xs font-black bg-sky-700 text-white border border-sky-700 shadow-sm transition cursor-pointer'
+            : 'px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-sky-500 hover:text-sky-700 transition cursor-pointer';
+        });
+        var typeSel = document.getElementById('calc-vehicle');
+        var distSel = document.getElementById('calc-distance');
+        var qdIssue = document.getElementById('qd-issue');
+        var calcBtnEl = document.getElementById('calc-submit-btn');
+        if (typeSel && vehicleVal) typeSel.value = vehicleVal;
+        if (distSel && distVal) distSel.value = distVal;
+        if (qdIssue && label) qdIssue.value = label;
+        if (calcBtnEl) calcBtnEl.click();
       });
     });
   }
