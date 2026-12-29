@@ -737,13 +737,18 @@ def build_homepage():
     <section class="bg-slate-50 text-slate-900 py-14">
       <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-5 space-y-4">
-          <span class="inline-block px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-extrabold">تجارب موثقة للعملاء</span>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-xs font-extrabold">تجارب موثقة للعملاء</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-amber-200 text-xs font-black text-slate-900 shadow-sm"><span class="text-amber-500" aria-hidden="true">★★★★★</span> <span dir="ltr">4.9 / 5</span> (418 تقييم)</span>
+          </div>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-950">آراء السائقين في سرعة وأمان <span class="word-accent-blue">ونش السعيد</span></h2>
           <div class="glass-pearl rounded-2xl p-5">
+            <div class="text-amber-500 text-sm font-black mb-2" aria-label="تقييم 5 من 5">★★★★★</div>
             <p class="text-sm text-slate-700 leading-relaxed mb-3">"السيارة وقفت فجأة على محور 26 يوليو في ساعة ذروة، وبمجرد اتصالي برقم السعيد وصل ونش سطحة خلال 14 دقيقة والتزم بنفس السعر المتفق عليه من غير ولا مليم زيادة."</p>
             <p class="text-xs font-black text-sky-800">أ. حسام عبد الرحمن — الشيخ زايد</p>
           </div>
           <div class="glass-pearl rounded-2xl p-5">
+            <div class="text-amber-500 text-sm font-black mb-2" aria-label="تقييم 5 من 5">★★★★★</div>
             <p class="text-sm text-slate-700 leading-relaxed mb-3">"نقلوا سيارتي الكهربائية من التجمع الخامس لمركز الخدمة في مدينة نصر على سطحة هيدروليك واطئة تماماً مع تثبيت محترف للإطارات دون لمس الإكصدام."</p>
             <p class="text-xs font-black text-sky-800">م. طارق المنياوي — القاهرة الجديدة</p>
           </div>

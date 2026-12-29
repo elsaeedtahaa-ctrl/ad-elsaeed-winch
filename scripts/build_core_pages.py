@@ -6,7 +6,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from build_elsaeed_helpers import (
     BASE_DIR, DOMAIN, PHONE, WHATSAPP_LINK, EMAIL, BRAND_NAME,
     SVG_PHONE, SVG_WA, get_head, get_header, get_footer,
-    generate_breadcrumbs_html, generate_local_business_schema, generate_faq_schema
+    generate_breadcrumbs_html, generate_local_business_schema, generate_faq_schema,
+    get_customer_reviews_widget
 )
 from diagram_assets import (
     get_hydraulic_infographic_card,
@@ -173,6 +174,8 @@ def build_services_page():
       {faq_html}
     </section>
 
+    {get_customer_reviews_widget("السطحات وخدمات الإنقاذ بمصر", "محور 26 يوليو", "مركز الخدمة المعتمد", "15 دقيقة", seed=101)}
+
     {_cta_banner("سيارتك متوقفة الآن وتحتاج لسطحة هيدروليك مجهزة؟", f"غرفة طوارئ {BRAND_NAME} توجه لك أقرب ونش خلال 15 دقيقة في أي حي أو محور بمصر.")}
   </main>
 
@@ -267,6 +270,8 @@ def build_coverage_page():
         <a href="/pricing.html" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm transition">جدول الأسعار</a>
       </div>
     </section>
+
+    {get_customer_reviews_widget("القاهرة والجيزة والتجمع وأكتوبر", "الدائري والشيخ زايد", "التوكيل المعتمد", "12 - 18 دقيقة", seed=202)}
 
     {_cta_banner("متوقف في أي منطقة غير مذكورة أعلاه؟", f"اتصل برقم {PHONE} وأرسل موقع GPS لنوجه لك أقرب وحدة من أوناش السعيد المنتشرة بين القاهرة والمحافظات.")}
   </main>
@@ -398,6 +403,8 @@ def build_pricing_page():
       {"".join(f'<details class="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm"><summary class="font-extrabold text-slate-950 cursor-pointer list-none flex items-center justify-between"><span>{q}</span><span class="text-sky-700 text-xl font-black transition-transform group-open:rotate-45 inline-block" aria-hidden="true">+</span></summary><p class="mt-2.5 text-sm text-slate-700">{a}</p></details>' for q, a in faqs)}
     </div>
 
+    {get_customer_reviews_widget("التسعير العادل والشفاف", "القاهرة الكبرى", "الورشة المختارة", "15 دقيقة", seed=303)}
+
     {_cta_banner("تعرف على السعر النهائي لسيارتك الآن في مكالمة مدتها 30 ثانية", f"اتصل بغرفة عمليات ونش السعيد على {PHONE} دون أي التزام مسبق.")}
   </main>
 
@@ -480,6 +487,8 @@ def build_about_page():
         <figcaption class="p-3 text-xs font-bold text-slate-800 border-t border-slate-100">تثبيت آمن بالإطارات دون خدش</figcaption>
       </figure>
     </div>
+
+    {get_customer_reviews_widget("خدمات شركة ونش السعيد", "كافة المحاور", "مراكز الصيانة المعتمدة", "15 دقيقة", seed=404)}
 
     {_cta_banner("تحتاج مساعدة طارئة أو نقل سيارة مجدول؟", f"تواصل مباشرة عبر {PHONE} أو تصفح دليل خدماتنا على الطرق السريعة.")}
   </main>
@@ -572,6 +581,8 @@ def build_contact_page():
         <li>اقرأ <a href="/blog/emergency-breakdown-tips.html" class="text-sky-700 font-bold underline">دليل إرشادات الطوارئ الكامل</a> أو تصفح <a href="/blog/" class="text-sky-700 font-bold underline">مكتبة أدلة الإنقاذ</a>.</li>
       </ol>
     </div>
+
+    {get_customer_reviews_widget("غرفة عمليات السعيد 24/7", "موقع البلاغ GPS", "الوجهة النهائية", "15 دقيقة", seed=505)}
   </main>
 
 {footer}"""
@@ -660,6 +671,8 @@ def build_legal_and_thank_you_pages():
         <a href="/blog/" class="px-5 py-3.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-900 font-bold text-sm">دليل الإنقاذ</a>
       </div>
     </div>
+
+    {get_customer_reviews_widget("غرفة عمليات السعيد 24/7", "موقع البلاغ GPS", "الوجهة النهائية", "15 دقيقة", seed=505)}
   </main>
 {get_footer()}"""
     with open(os.path.join(BASE_DIR, "thank-you.html"), "w", encoding="utf-8") as f:

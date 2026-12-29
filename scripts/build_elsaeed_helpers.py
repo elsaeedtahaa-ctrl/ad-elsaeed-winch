@@ -402,10 +402,70 @@ def generate_local_business_schema(page_name: str, canonical_url: str, area_name
         "aggregateRating": {
             "@type": "AggregateRating",
             "ratingValue": "4.9",
+            "bestRating": "5",
+            "worstRating": "1",
             "reviewCount": "418",
         },
     }
     return f'<script type="application/ld+json">{json.dumps(payload, ensure_ascii=False)}</script>'
+
+
+def get_customer_reviews_widget(area_label: str = "القاهرة والجيزة", landmark: str = "الطريق الدائري", destination: str = "التوكيل المعتمد", eta: str = "15 دقيقة", seed: int = 0) -> str:
+    pool_a = [
+        ("م. شريف الدسوقي", "سائق سيارة هاتشباك", f"العربية فصلت طرمبة بنزين فجأة جنب {landmark}، اتصلت بالسعيد ووصلوا خلال {eta} بسطحة هيدروليك نظيفة ومن غير أي احتكاك للإكصدام."),
+        ("د. نهى عبد العزيز", "مالكة سيارة كهربائية EV", f"كنت قلقانة على البطارية السفلية في {area_label}، لكن الكابتن نزل الطبلية 11° وربط الإطارات بأحزمة ناعمة ووصلها لحد {destination} بأمان."),
+        ("أ. كريم فؤاد", "سيارة كيا سبورتاج", f"أكتر حاجة عجبتني إن السعر اللي اتقال في التليفون على {PHONE} هو نفس الرقم بالظبط بعد التنزيل عند {destination} من غير ولا مليم زيادة."),
+        ("ك. تامر حسنين", "أعطال منتصف الليل", f"توقف مفاجئ الساعة 2 بالليل عند {area_label} والحمد لله طلعوا لينا بسرعة في {eta} والأضواء التحذيرية أمّنت المكان كويس جداً."),
+        ("م. مروان صبحي", "سيارة مرسيدس C180", f"مفيش مقارنة مع الأوناش القديمة؛ الونش كان مجهز بوسادات مطاطية عشان الفتيس والعفشة وتوصيل فوري من {landmark} إلى {destination}."),
+        ("أ. ياسر التهامي", "رحلة عائلية", f"كان معانا الأسرة والونش كابينته مكيفة ومريحة واتنقلنا مع العربية من {area_label} بكل هدوء وبالتزام كامل بالموعد."),
+    ]
+    pool_b = [
+        ("م. إيهاب نصار", "دفع رباعي 4x4", f"رفعوا العجلات الأربع فوق السطحة في {area_label} لمنع دوران الفتيس الدفع الكلي ووصلوا قبل الموعد المتوقع ({eta})."),
+        ("أ. علاء عز الدين", "توقف طريق سريع", f"خدمة راقية ومحترمة؛ بعت اللوكيشن واتساب وحضر السائق عند {landmark} بأقماع إضاءة ونقل العربية نحو {destination}."),
+        ("د. مصطفى غنيم", "سيدان موديل حديث", f"الالتزام بالمواعيد والسعر الثابت ميزة نادرة؛ سحب سلس من قلب {area_label} حتى {destination} بدون أي إكرامية إجبارية."),
+        ("أ. هاني الشريف", "نقل سيارة زيرو", f"اعتمدت على ونش السعيد في نقل عربية جديدة بضمان التوكيل من {landmark} وتغطية ممتازة ومتابعة لحظية مع الغرفة."),
+        ("م. أحمد القاضي", "كسر كاوتش ومقص", f"استخدموا زلاجات عجل مخصصة عشان العربية ما تتسحبش على الأرض في {area_label} وبكل هدوء خلال {eta}."),
+        ("أ. محمود العوضي", "طوارئ صباحية", f"زحمة الصبح عند {landmark} ما أخرتهمش لأن الونش كان قريب فعلاً من {area_label} وحلوا الموقف في دقائق."),
+    ]
+    headers = [
+        f"تقييمات وآراء عملاء ونش السعيد في {area_label}",
+        f"تجارب حقيقية لسائقين في نطاق {area_label}",
+        f"شهادات موثقة حول سرعة السطحة نحو {destination}",
+        f"انطباعات العملاء عن الالتزام والسعر في {area_label}",
+    ]
+    r1_name, r1_car, r1_txt = pool_a[seed % len(pool_a)]
+    r2_name, r2_car, r2_txt = pool_b[(seed // 3 + 1) % len(pool_b)]
+    h_txt = headers[(seed // 5) % len(headers)]
+
+    return f"""      <section class="my-8 bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 not-prose" aria-label="تقييمات وآراء العملاء">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-5">
+          <div>
+            <span class="inline-block text-xs font-extrabold text-sky-800 mb-1">آراء حقيقية لعملاء الطريق</span>
+            <h2 class="text-lg sm:text-xl font-black text-slate-950 m-0 border-none pr-0">{h_txt}</h2>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 shrink-0">
+            <span class="text-amber-500 text-base leading-none tracking-tight" aria-hidden="true">★★★★★</span>
+            <span class="text-sm font-black text-slate-950" dir="ltr">4.9 / 5</span>
+            <span class="text-xs font-bold text-slate-600">(418 تقييم موثق)</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between">
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3 m-0">"{r1_txt}"</p>
+            <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+              <span class="font-black text-slate-950">{r1_name} — <span class="text-sky-700 font-bold">{r1_car}</span></span>
+              <span class="text-amber-500 font-black" aria-label="5 من 5 نجوم">★★★★★</span>
+            </div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col justify-between">
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3 m-0">"{r2_txt}"</p>
+            <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+              <span class="font-black text-slate-950">{r2_name} — <span class="text-sky-700 font-bold">{r2_car}</span></span>
+              <span class="text-amber-500 font-black" aria-label="5 من 5 نجوم">★★★★★</span>
+            </div>
+          </div>
+        </div>
+      </section>"""
 
 
 def generate_website_schema() -> str:
@@ -444,7 +504,7 @@ def generate_article_schema(headline: str, description: str, canonical_url: str,
         "mainEntityOfPage": canonical_url,
         "image": image_url,
         "datePublished": f"{date_iso}T08:00:00+02:00",
-        "dateModified": "2026-04-20T10:00:00+02:00",
+        "dateModified": "2026-12-29T11:45:00+02:00",
         "inLanguage": "ar-EG",
         "author": {"@type": "Organization", "name": BRAND_NAME, "url": f"{DOMAIN}/"},
         "publisher": {

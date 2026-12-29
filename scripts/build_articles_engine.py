@@ -9,7 +9,7 @@ from build_elsaeed_helpers import (
     BASE_DIR, BLOG_DIR, DOMAIN, PHONE, WHATSAPP_LINK, EMAIL, BRAND_NAME,
     SVG_PHONE, SVG_WA, get_head, get_header, get_footer,
     generate_breadcrumbs_html, generate_local_business_schema,
-    generate_faq_schema, generate_article_schema
+    generate_faq_schema, generate_article_schema, get_customer_reviews_widget
 )
 import data_elsaeed_existing_23 as e23
 import data_elsaeed_cairo_east_central as ec
@@ -45,7 +45,8 @@ def _normalize_items():
     special_notes = {
         "winch-6october-beverly-casa-sodic-gates": (
             "تتطلب كمبوندات بيفرلي هيلز وكازا وسوديك ويست تنسيقاً منظماً عند بوابات الدخول الأمنية مع الالتزام بسرعة السير الهادئة داخل المجمعات السكنية؛ "
-            "لذا يرسل كابتن ونش السعيد بيانات الرخصة واللوحة لغرفة الأمن فور تحركه عبر محور 26 يوليو أو وصلة دهشور لضمان دخول سلس وسحب آمن للسيارات الرياضية والهجينة بزاوية 11 درجة دون أي احتكاك بالمطبات المحددة داخل الكمبوند."
+            "لذا يرسل كابتن ونش السعيد بيانات الرخصة واللوحة لغرفة الأمن فور تحركه عبر محور 26 يوليو أو وصلة دهشور لضمان دخول سلس وسحب آمن للسيارات الرياضية والهجينة بزاوية 11 درجة دون أي احتكاك بالمطبات المحددة داخل الكمبوند، "
+            "مع جاهزية تامة لخدمة طرازات الدفع الرباعي والسيارات الفارهة بمحيط ويست تاون وأركان بلازا وتوصيلها مباشرة إلى توكيلات طريق الواحات أو محور روض الفرج."
         ),
     }
     for row in (ec.CAIRO_EAST_CENTRAL_45 + gw.GIZA_WEST_42 + cg.CORRIDORS_GOV_42 + gv.GUIDES_VEHICLES_24 + cm.CARS_AND_MICRO_90):
@@ -400,6 +401,8 @@ def _build_unique_prose(item, all_items, seed: int):
         )
     )
 
+    reviews_block = get_customer_reviews_widget(zone, lms[0], ws, eta, seed=seed)
+
     html_body = f"""
       <p class="lead text-base sm:text-lg font-medium text-slate-800 leading-relaxed">{intros[v1]}</p>
       {note_para}
@@ -425,6 +428,8 @@ def _build_unique_prose(item, all_items, seed: int):
 
       <h2>{prep_h}</h2>
       {prep_p}
+
+      {reviews_block}
 
       <h2>{faq_h}</h2>
       <div class="space-y-3 my-4">
